@@ -9,6 +9,12 @@ S
 - Learn five cell parts only: membrane, nucleus, mitochondria, ribosome, lysosome.|Chỉ học năm phần của tế bào: màng, nhân, ty thể, ribosome, lysosome.
 - Learn the four tissues by their job.|Học bốn loại mô theo nhiệm vụ.
 - Then learn how water and salt cross the membrane. IV fluids depend on it.|Sau đó học cách nước và muối đi qua màng. Dịch truyền dựa vào điều này.
+L Inside a cell|Bên trong một tế bào
+- Membrane|Màng|The gate. Potassium and sodium pass here|Cánh cổng. Kali và natri đi qua đây
+- Nucleus|Nhân|Holds the plans (DNA). The blue folds beside it make and ship protein|Giữ bản vẽ (DNA). Các nếp xanh bên cạnh tạo và chuyển protein
+- Mitochondria|Ty thể|Burn sugar with oxygen to make power|Đốt đường với oxy để tạo năng lượng
+- Ribosome|Ribosome|Tiny blue dots that build protein|Các chấm xanh nhỏ xíu tạo protein
+- Lysosome|Lysosome|Acid bags that digest waste and germs|Túi axit tiêu chất thải và vi trùng
 I animalcell The parts of a cell|Các phần của tế bào
 T Cell part|Phần tế bào ;; Think of it as|Hãy nghĩ là ;; Why a nurse cares|Vì sao y tá cần biết
 - Membrane|Màng ;; The gate|Cánh cổng ;; Potassium and sodium pass here; the heart depends on it|Kali và natri đi qua đây; tim phụ thuộc vào nó
@@ -876,6 +882,8 @@ X
 - Wait 30 minutes|Chờ 30 phút
 ! A firm myometrium squeezes the vessels closed.|Lớp cơ co cứng sẽ bóp kín mạch máu.
 `]];
+// Which 3D model belongs to which list of layers (see micro.js).
+const M3={'Inside a cell':'cell', 'Four tissues': 'tissues', 'The layers you go': 'needle', 'Inside the epidermis': 'epidermis', 'Inside a long bone': 'bone', 'A muscle unwrapped': 'muscle', 'From the scalp': 'head', 'Three coats of the eye': 'eyecoats', 'The adrenal gland': 'adrenal', 'A spun tube': 'blood', 'The wall of the heart': 'heartwall', 'The three coats, inside': 'vessel', 'Inside a lymph node': 'node', 'The three lines': 'defense', 'From the chest wall': 'pleura', 'The wall oxygen': 'barrier', 'The gut wall': 'gut', 'The kidney, outside': 'kidney', 'Where your water': 'water', 'The wall of the uterus': 'uterus'};
 const pr=s=>{const a=s.split('|').map(x=>x.trim());return[a[0],a[1]??a[0]]};
 const parse=raw=>{const blocks=[],q=[],pathway=[];let cur=null,qq=null;const h=(e,v)=>blocks.push({k:'h',e,v});
  for(const ln of raw.trim().split('\n')){const c=ln[0],r=ln.slice(2).trim();
@@ -883,7 +891,7 @@ const parse=raw=>{const blocks=[],q=[],pathway=[];let cur=null,qq=null;const h=(
   if(c==='-'){if(cur.k==='case')cur.a.push(pr(r));else if(cur.k==='t2')cur.rows.push(r.split(' ;; ').map(pr));else if(cur.k==='layers'||cur.k==='path'){const a=r.split('|').map(x=>x.trim()),m=/^([br]):/.exec(a[0]);cur.a.push({t:m?m[1]:'',e:a[0].replace(/^[br]:/,''),v:a[1],ne:a[2],nv:a[3]})}else cur.a.push(pr(r).map(x=>x.replace(/^\d\. /,'')));continue}
   if(c==='>'){const[e,v]=pr(r);blocks.push({k:'key',e,v})}
   if(c==='S'){h('Study it in this order','Học theo thứ tự này');blocks.push(cur={k:'steps',a:[]})}
-  if(c==='L'||c==='P'){const[e,v]=pr(r);h(e,v);blocks.push(cur={k:c==='L'?'layers':'path',e,v,a:[]});if(c==='P')pathway.push(cur)}
+  if(c==='L'||c==='P'){const[e,v]=pr(r);h(e,v);blocks.push(cur={k:c==='L'?'layers':'path',e,v,a:[],m:c==='L'?M3[Object.keys(M3).find(x=>e.startsWith(x))]:null});if(c==='P')pathway.push(cur)}
   if(c==='T'){blocks.push(cur={k:'t2',head:r.split(' ;; ').map(pr),rows:[]})}
   if(c==='I'){const i=r.indexOf(' '),[e,v]=pr(r.slice(i+1));blocks.push({k:'img',s:r.slice(0,i),e,v})}
   if(c==='M')blocks.push({k:'map',id:r});
@@ -892,5 +900,6 @@ const parse=raw=>{const blocks=[],q=[],pathway=[];let cur=null,qq=null;const h=(
   if(c==='?')qq={q:pr(r),o:[]}}
  return{blocks,q,pathway}};
 export const GUIDES=RAW.map(([id,t,img,raw],n)=>({id,unit:'how',n:n+1,t:pr(t),img,body:[],...parse(raw)}));
+export const layersOf=k=>{for(const g of GUIDES)for(const b of g.blocks)if(b.m===k)return b;return null};
 // Every guide question can come back in the daily review.
 export const GQ=[];for(const g of GUIDES)g.q.forEach((q,i)=>{q.key=`${g.id}-${i}`;GQ.push({id:q.key,q})});

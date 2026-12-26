@@ -2,24 +2,46 @@
 import * as T from 'three';
 import {OrbitControls} from '../lib/OrbitControls.js';
 import {MeshoptDecoder} from '../lib/meshopt_decoder.module.js';
+import {tissue,kindOf,light,clock,calm} from './look.js';
 export const SYS={
  bone:{c:'#ead9b8',en:'Bones',vi:'Xương'},muscle:{c:'#c2524f',en:'Muscles',vi:'Cơ'},heart:{c:'#b8343f',en:'Heart',vi:'Tim'},vessel:{c:'#d2454a',en:'Vessels',vi:'Mạch máu'},
  nerve:{c:'#e8b48c',en:'Brain and nerves',vi:'Não và thần kinh'},sense:{c:'#8fb9cf',en:'Eye and ear',vi:'Mắt và tai'},resp:{c:'#eba1a8',en:'Breathing',vi:'Hô hấp'},dig:{c:'#d98e62',en:'Digestion',vi:'Tiêu hóa'},
  uri:{c:'#b5654a',en:'Kidneys and bladder',vi:'Tiết niệu'},endo:{c:'#d9a441',en:'Hormone glands',vi:'Nội tiết'},lymph:{c:'#8d6aa3',en:'Immune organs',vi:'Miễn dịch'},repro:{c:'#cf8f9f',en:'Reproductive, male',vi:'Sinh dục nam'},reprof:{c:'#d9779a',en:'Reproductive, female',vi:'Sinh dục nữ'},skin:{c:'#e9b99a',en:'Skin',vi:'Da'}};
 const VEIN=/^(pulmart|svc|ivc|jugular|subclavvein|cephalic|basilic|cubital|portal|femoralvein|saphenous)$/;
-const TINT={teeth:'#fffaf0',disc:'#b9d0cf',costal:'#c6d6d2',achilles:'#efe3d3',rlung:'#f0aab0',llung:'#eb9ca6',liver:'#8c3b30',gallbladder:'#5d8f4e',stomach:'#d9836d',pancreas:'#e3b06a',spleen:'#7a3a5c',iris:'#5a86a8',cornea:'#cfe6ee',sclera:'#fbfaf7',cerebellum:'#d99a78',trachea:'#cfdedb',larynx:'#c4d8d6',brainvent:'#8ecae6',spinalcord:'#f0d27a',vagus:'#f0cf5a',facialnerve:'#f0cf5a',opticnerve:'#f0cf5a',thyroid:'#c65b4b',kidney:'#a34a3c',jejunum:'#e6a07c',ileum:'#d98c70',asccolon:'#c77f5b',transcolon:'#cc8763',desccolon:'#c77f5b',sigmoid:'#bd7350',esophagus:'#d08a78'};
+const TINT={eyemuscles:'#c2524f',ra:'#a93b4c',la:'#cc5a62',coronary:'#e0503f',teeth:'#fffaf0',disc:'#b9d0cf',costal:'#c6d6d2',achilles:'#efe3d3',rlung:'#f0aab0',llung:'#eb9ca6',liver:'#8c3b30',gallbladder:'#5d8f4e',stomach:'#d9836d',pancreas:'#e3b06a',spleen:'#7a3a5c',iris:'#5a86a8',cornea:'#cfe6ee',sclera:'#fbfaf7',cerebellum:'#d99a78',trachea:'#cfdedb',larynx:'#c4d8d6',brainvent:'#8ecae6',spinalcord:'#f0d27a',vagus:'#f0cf5a',facialnerve:'#f0cf5a',opticnerve:'#f0cf5a',thyroid:'#c65b4b',kidney:'#a34a3c',jejunum:'#e6a07c',ileum:'#d98c70',asccolon:'#c77f5b',transcolon:'#cc8763',desccolon:'#c77f5b',sigmoid:'#bd7350',esophagus:'#d08a78'};
 const GROUPS={bone:['bone'],muscle:['muscle'],vessel:['vessel'],nerve:['nerve','sense'],organ:['heart','resp','dig','uri','endo','lymph','repro','reprof'],skin:['skin']};
 export const groupOf=s=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(s));
 let manifest,regions;
 export async function getManifest(){if(!manifest){manifest=(await (await fetch('models/manifest.json')).json()).map((a,i)=>({i,id:a[0],sys:a[1],side:a[2],g:a[3],off:a[4],vl:a[5],il:a[6],vc:a[7],ic:a[8],b:a[9],name:a[10]}));regions=await (await fetch('models/regions.json')).json()}return manifest}
 const cache={};
+// Downloads the mesh groups once, then decodes only the parts asked for.
+export async function loadMeshes(groups,want,onProgress){const man=await getManifest();await MeshoptDecoder.ready;let got=0;const need=groups.filter(g=>!cache[g]);const total=need.reduce((n,g)=>n+Math.max(...man.filter(m=>m.g===g).map(m=>m.off+m.vl+m.il)),0);
+ await Promise.all(need.map(async g=>{const res=await fetch(`models/${g}.json`);if(!res.ok)throw Error('model '+g);const rd=res.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onProgress?.(Math.min(1,got/(total*1.34)))}const bs=atob(JSON.parse(await new Blob(ch).text()).b64),buf=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)buf[i]=bs.charCodeAt(i);cache[g]=buf}));
+ const out=[];for(const m of man)if(groups.includes(m.g)&&(!want||want(m)))out.push({m,ge:decode(m,cache[m.g])});return out}
+function decode(m,buf){const vb=new Uint8Array(m.vc*12),ib=new Uint8Array(m.ic*4);MeshoptDecoder.decodeVertexBuffer(vb,m.vc,12,buf.subarray(m.off,m.off+m.vl));MeshoptDecoder.decodeIndexBuffer(ib,m.ic,4,buf.subarray(m.off+m.vl,m.off+m.vl+m.il));
+ const i16=new Int16Array(vb.buffer),pos=new Float32Array(m.vc*3),nor=new Int8Array(m.vc*3);for(let i=0;i<m.vc;i++)for(let k=0;k<3;k++){pos[i*3+k]=i16[i*6+k]/16000;nor[i*3+k]=i16[i*6+3+k]>>8}
+ const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pos,3));ge.setAttribute('normal',new T.BufferAttribute(nor,3,true));ge.setIndex(new T.BufferAttribute(m.vc<65536?Uint16Array.from(new Uint32Array(ib.buffer)):new Uint32Array(ib.buffer),1));
+ // The source retina mesh also carries the wrist retinacula: keep only what sits in the head.
+ if(m.id==='retina'){const ix=[...ge.index.array],k=[];for(let i=0;i<ix.length;i+=3)if(pos[ix[i]*3+1]>1.5)k.push(ix[i],ix[i+1],ix[i+2]);const used=[...new Set(k)],at=new Map(used.map((v,i)=>[v,i])),p2=new Float32Array(used.length*3),n2=new nor.constructor(used.length*3);used.forEach((v,i)=>{for(let c=0;c<3;c++){p2[i*3+c]=pos[v*3+c];n2[i*3+c]=nor[v*3+c]}});ge.setAttribute('position',new T.BufferAttribute(p2,3));ge.setAttribute('normal',new T.BufferAttribute(n2,3,true));ge.setIndex(k.map(v=>at.get(v)))}
+ return ge}
+export const baseColor=m=>{const v=m.id&&VEIN.test(m.id)||(!m.id&&m.sys==='vessel'&&/vein|vena|venous/i.test(m.name));return TINT[m.id]||(v?'#4f73b8':m.sys==='bone'&&/disk|cartilage/i.test(m.name||'')?'#c6d6d2':SYS[m.sys].c)};
+// Heartbeat and breathing for whole-body views: scales each mesh around a fixed point.
+const bump=(x,a,w)=>x<a||x>a+w?0:Math.sin((x-a)/w*Math.PI);
+export const heartAt=t=>{const c=t/.95%1;return{a:bump(c,0,.2),v:bump(c,.17,.4),s:bump(c,.24,.45),c}};
+export const airAt=t=>(1-Math.cos(t/4.2*Math.PI*2))/2;
+export function pump(me,sx,sy,sz,c){me.scale.set(sx,sy,sz);me.position.set(c.x*(1-sx),c.y*(1-sy),c.z*(1-sz))}
+export function beat(items,t,keep){const h=heartAt(t),b=airAt(t);for(const me of items){const id=me.userData.id;if(!/^(ventricles|coronary|ra|la|rlung|llung|diaphragm|aorta|pulmart)$/.test(id||''))continue;let c=keep.get(me);if(!c){me.geometry.computeBoundingBox();const q=me.geometry.boundingBox;c={o:q.getCenter(new T.Vector3()),top:q.max.y,max:q.max,min:q.min};keep.set(me,c);if(id==='ventricles')keep.set('v',c)}
+  const V=keep.get('v')||c,top={x:V.o.x,y:V.top,z:V.o.z};
+  if(id==='ventricles'||id==='coronary')pump(me,1-.075*h.v,1-.06*h.v,1-.075*h.v,top);else if(id==='ra'||id==='la'){const k=1-.08*h.a+.03*h.v;pump(me,k,k,k,c.o)}
+  else if(id==='aorta'||id==='pulmart'){const k=1+.022*h.s;pump(me,k,1,k,c.o)}
+  else if(id==='diaphragm')pump(me,1,1-.22*b,1,{x:0,y:c.min.y,z:0});else pump(me,1+.05*b,1+.05*b,1+.075*b,{x:id==='rlung'?c.max.x:c.min.x,y:c.top,z:c.min.z})}}
 export class Atlas{
  constructor(host,{onPick,onRegion,onProgress,lite}={}){
   Object.assign(this,{host,onPick,onRegion,onProgress});
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(30,1,.01,30);
   this.r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});this.r.setPixelRatio(Math.min(devicePixelRatio||1,lite?1.5:2));this.r.outputColorSpace=T.SRGBColorSpace;
   host.appendChild(this.r.domElement);this.r.domElement.style.touchAction='none';
-  this.scene.add(new T.HemisphereLight(0xffffff,0xd9b7c0,1.7));const k=new T.DirectionalLight(0xfff4ea,2.1);k.position.set(1.5,3,3);const f=new T.DirectionalLight(0xffe0ec,.9);f.position.set(-3,1,-2);this.scene.add(k,f);
+  light(this.scene,this.r);
   this.ctl=new OrbitControls(this.cam,this.r.domElement);Object.assign(this.ctl,{enableDamping:true,dampingFactor:.12,minDistance:.08,maxDistance:7,rotateSpeed:.8});
   this.root=new T.Group();this.scene.add(this.root);this.items=[];this.on=new Set();this.sel=null;this.ghost=true;this.mode='body';this.hidden=new Set();this.mats={};
   this.label=document.createElement('div');this.label.className='pin';this.label.hidden=true;host.appendChild(this.label);
@@ -30,19 +52,13 @@ export class Atlas{
  }
  size(){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;this.r.setSize(w,h,false);this.r.domElement.style.width='100%';this.r.domElement.style.height='100%';this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.draw()}
  draw(){if(this.q||this.dead)return;this.q=requestAnimationFrame(t=>{this.q=0;this.frame(t)})}
- frame(t){if(this.fly){const f=this.fly;const u=Math.min(1,(t-f.t)/f.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;this.cam.position.lerpVectors(f.a,f.b,e);this.ctl.target.lerpVectors(f.c,f.d,e);if(u>=1)this.fly=null;this.draw()}
+ frame(t){if(this.alive){clock.value=t/1000;beat(this.items,t/1000,this._b??=new Map());this.draw()}if(this.fly){const f=this.fly;const u=Math.min(1,(t-f.t)/f.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;this.cam.position.lerpVectors(f.a,f.b,e);this.ctl.target.lerpVectors(f.c,f.d,e);if(u>=1)this.fly=null;this.draw()}
   if(this.ctl.update())this.draw();this.r.render(this.scene,this.cam);this.place()}
  place(){if(!this.pin||this.label.hidden)return;const v=this.pin.clone().project(this.cam),w=this.host.clientWidth,h=this.host.clientHeight;const x=Math.max(70,Math.min(w-70,(v.x+1)/2*w)),y=Math.max(34,Math.min(h-20,(1-v.y)/2*h));this.label.style.transform=`translate(${x}px,${y}px) translate(-50%,-130%)`}
  mat(key,color,o={}){return this.mats[key]??=new T.MeshStandardMaterial({color,roughness:.62,metalness:0,side:T.DoubleSide,...o})}
- base(m){const v=m.id&&VEIN.test(m.id)||(!m.id&&m.sys==='vessel'&&/vein|vena|venous/i.test(m.name));const c=TINT[m.id]||(v?'#4f73b8':m.sys==='bone'&&/disk|cartilage/i.test(m.name||'')?'#c6d6d2':SYS[m.sys].c);return this.mat('b'+c,c)}
- async load(groups){const man=await getManifest();await MeshoptDecoder.ready;const need=groups.filter(g=>!this['_'+g]);if(!need.length)return;let got=0;const total=need.reduce((n,g)=>n+Math.max(...man.filter(m=>m.g===g).map(m=>m.off+m.vl+m.il)),0);
-  await Promise.all(need.map(async g=>{this['_'+g]=true;let buf=cache[g];if(!buf){const res=await fetch(`models/${g}.json`);if(!res.ok){this['_'+g]=false;throw Error('model '+g)}const rd=res.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;this.onProgress?.(Math.min(1,got/(total*1.34)))}const bs=atob(JSON.parse(await new Blob(ch).text()).b64);buf=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)buf[i]=bs.charCodeAt(i);cache[g]=buf}
-   if(this.dead)return;for(const m of man)if(m.g===g){const vb=new Uint8Array(m.vc*12),ib=new Uint8Array(m.ic*4);MeshoptDecoder.decodeVertexBuffer(vb,m.vc,12,buf.subarray(m.off,m.off+m.vl));MeshoptDecoder.decodeIndexBuffer(ib,m.ic,4,buf.subarray(m.off+m.vl,m.off+m.vl+m.il));
-     const i16=new Int16Array(vb.buffer),pos=new Float32Array(m.vc*3),nor=new Int8Array(m.vc*3);for(let i=0;i<m.vc;i++)for(let k=0;k<3;k++){pos[i*3+k]=i16[i*6+k]/16000;nor[i*3+k]=i16[i*6+3+k]>>8}
-     const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pos,3));ge.setAttribute('normal',new T.BufferAttribute(nor,3,true));ge.setIndex(new T.BufferAttribute(m.vc<65536?Uint16Array.from(new Uint32Array(ib.buffer)):new Uint32Array(ib.buffer),1));
-     // The source retina mesh also carries the wrist retinacula: keep only what sits in the head.
-     if(m.id==='retina'){const ix=[...ge.index.array],k=[];for(let i=0;i<ix.length;i+=3)if(pos[ix[i]*3+1]>1.5)k.push(ix[i],ix[i+1],ix[i+2]);const used=[...new Set(k)],at=new Map(used.map((v,i)=>[v,i])),p2=new Float32Array(used.length*3),n2=new nor.constructor(used.length*3);used.forEach((v,i)=>{for(let c=0;c<3;c++){p2[i*3+c]=pos[v*3+c];n2[i*3+c]=nor[v*3+c]}});ge.setAttribute('position',new T.BufferAttribute(p2,3));ge.setAttribute('normal',new T.BufferAttribute(n2,3,true));ge.setIndex(k.map(v=>at.get(v)))}
-     const me=new T.Mesh(ge,this.base(m));me.userData=m;m.key=m.id||'x:'+m.sys+':'+m.name;this.root.add(me);this.items.push(me)}}));
+ base(m){const c=baseColor(m),k='b'+c+m.sys;return this.mats[k]??=tissue(c,kindOf(m.sys))}
+ async load(groups){const need=groups.filter(g=>!this['_'+g]);if(!need.length)return;need.forEach(g=>this['_'+g]=true);let L;try{L=await loadMeshes(need,null,p=>this.onProgress?.(p))}catch(e){need.forEach(g=>this['_'+g]=false);throw e}
+  if(this.dead)return;for(const{m,ge}of L){const me=new T.Mesh(ge,this.base(m));me.userData=m;m.key=m.id||'x:'+m.sys+':'+m.name;this.root.add(me);this.items.push(me)}
   this.paint()}
  async setLayers(list){this.on=new Set(list);const gs=[...new Set(list.map(groupOf))];await this.load(gs);this.paint()}
  matches(m){return this.sel&&(Array.isArray(this.sel)?this.sel.includes(m.key):m.key===this.sel)}

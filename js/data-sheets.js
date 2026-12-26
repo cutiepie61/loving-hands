@@ -1,5 +1,6 @@
 // Cheat sheets. Kinds: cards (one block per drug class), versus (two columns), table.
 // Labels in cards: d drugs, h how it works, u used for, w watch for, n what the nurse does, e name clue.
+import {HARM,HROW,ORGANS} from './data-harm.js';
 const RAW=[
 ['abx1','Antibiotics 1: the big six|Kháng sinh 1: sáu nhóm chính','cards','med',`
 > Before the first dose of any antibiotic: ask about allergies, take cultures if ordered, then give it on time. Finish the course as ordered.|Trước liều kháng sinh đầu tiên: hỏi dị ứng, lấy mẫu cấy nếu có y lệnh, rồi cho đúng giờ. Uống đủ liệu trình theo y lệnh.
@@ -461,16 +462,24 @@ const pr=s=>{const a=s.split('|').map(x=>x.trim());return[a[0],a[1]??a[0]]};
 export const SGROUP={med:['Medicines','Thuốc','#e2406c'],sugar:['Blood sugar','Đường huyết','#d98a1f'],gland:['Hormones','Hormone','#8a4fb0'],heart:['Heart','Tim','#d2523f'],lung:['Lungs','Phổi','#2f8f8a'],fluid:['Fluids and balance','Dịch và cân bằng','#3f7fc4'],brain:['Brain','Não','#5b6fbe'],safe:['Infection and gut','Nhiễm trùng và ruột','#4d8f4a']};
 export const LAB={d:['Examples','Ví dụ'],h:['How it works','Cơ chế'],u:['Used for','Dùng cho'],w:['Watch for','Theo dõi'],n:['Nurse does','Y tá làm'],e:['Name clue','Mẹo tên']};
 const LABI={d:['Germs','Bệnh'],h:['How it spreads','Lây thế nào'],u:['Wear','Mang'],w:['Careful','Chú ý'],n:['Also','Thêm']};
+RAW.splice(RAW.findIndex(r=>r[0]==='pain')+1,0,ORGANS);
 export const SHEETS=RAW.map(([id,t,kind,g,raw])=>{const s={id,t:pr(t),kind,g,tips:[],cards:[],rows:[],head:null,lab:id==='isolation'?LABI:LAB};
- for(const ln of raw.trim().split('\n')){const c=ln[0],r=ln.slice(2).trim();if(c==='>')s.tips.push(pr(r));else if(c==='@')s.art=r.split(' ');else if(c==='#')s.cards.push({t:pr(r)});else if(c==='A'||c==='T')s.head=r.split(' ;; ').map(pr);else if(c==='-')s.rows.push(r.split(' ;; ').map(pr));else s.cards.at(-1)[c]=pr(r)}return s});
+ for(const ln of raw.trim().split('\n')){const c=ln[0],r=ln.slice(2).trim();if(c==='>')s.tips.push(pr(r));else if(c==='@')s.art=r.split(' ');else if(c==='#')s.cards.push({t:pr(r)});else if(c==='A'||c==='T')s.head=r.split(' ;; ').map(pr);else if(c==='-')s.rows.push(r.split(' ;; ').map(pr));else s.cards.at(-1)[c]=pr(r)}s.cards.forEach((c,i)=>c.x=HARM[id]?.[i]);s.harm=HROW[id];return s});
 // Questions are made from the sheet itself, so a sheet and its quiz can never disagree.
 const pickN=(a,n)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
 const lap=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();return a.includes(b)||b.includes(a)};
 const o=(p,ok)=>({e:p[0],v:p[1],ok:!!ok}),others=(all,me,n=3)=>{const seen=new Set([me[0]]);return pickN(all,99).filter(x=>!seen.has(x[0])&&!lap(x[0],me[0])&&seen.add(x[0])).slice(0,n)};
 export function sheetQ(s,n=10){const q=[];const add=(id,e,v,right,wrong,why)=>{if(wrong.length)q.push({key:`sh-${s.id}-${id}`,e,v,opts:[o(right,1),...wrong.map(x=>o(x))],why})};
  if(s.kind==='cards')s.cards.forEach((c,i)=>{const T=s.cards.map(x=>x.t);for(const k of['d','w','u','h','n','e'])if(c[k]&&!(s.id==='cardiac'&&k==='u')&&!s.cards.some(x=>x!==c&&x[k]?.[0]===c[k][0])){const L=s.lab[k];add(i+k,`Which one is it? ${L[0]}: ${c[k][0]}`,`Đây là nhóm nào? ${L[1]}: ${c[k][1]}`,c.t,others(T,c.t),[`${c.t[0]}. ${s.lab.w[0]}: ${c.w[0]}`,`${c.t[1]}. ${s.lab.w[1]}: ${c.w[1]}`])}});
- if(s.kind==='versus')s.rows.forEach((r,i)=>[1,2].forEach(k=>{if(r[1][0]!==r[2][0])add(i+'v'+k,`${r[0][0]}: ${r[k][0]}. Which one?`,`${r[0][1]}: ${r[k][1]}. Đây là bên nào?`,s.head[k-1],[s.head[2-k]],[`${s.head[2-k][0]}: ${r[3-k][0]}`,`${s.head[2-k][1]}: ${r[3-k][1]}`])}));
+ const NOT=(p,x)=>[`${p[0]}: ${x[1][0]}`,`${p[1]}: ${x[1][1]}`];
+ s.cards.forEach((c,i)=>c.x?.forEach((x,j)=>add(i+'x'+j,`Which medicine can harm this: ${x[0][0]}? ${x[1][0]}`,`Thuốc nào có thể gây hại: ${x[0][1]}? ${x[1][1]}`,c.t,s.cards.filter(y=>y!==c&&!y.x?.some(z=>z[0][0]===x[0][0])).sort(()=>Math.random()-.5).slice(0,3).map(y=>y.t),[`First sign: ${x[2][0]}. ${c.t[0]}: ${c.d[0]}.`,`Dấu hiệu đầu tiên: ${x[2][1]}. ${c.t[1]}: ${c.d[1]}.`])));
+ (s.harm||[]).forEach((r,i)=>{const w=[...new Map(s.harm.filter(y=>y[0][0]!==r[0][0]&&y[1][0]!==r[1][0]).map(y=>[y[0][0],y[0]])).values()];add('y'+i,`Which one? ${r[2][0]}`,`Là thuốc nào? ${r[2][1]}`,r[0],w.slice(0,3),[`Harms: ${r[1][0]}. First sign: ${r[3][0]}.`,`Gây hại: ${r[1][1]}. Dấu hiệu đầu tiên: ${r[3][1]}.`])});
+ if(s.kind==='versus')s.rows.forEach((r,i)=>[1,2].forEach(k=>{if(r[1][0]!==r[2][0])add(i+'v'+k,`${r[0][0]}: ${r[k][0]}. Which one?`,`${r[0][1]}: ${r[k][1]}. Đây là bên nào?`,s.head[k-1],[s.head[2-k]],[`${s.head[k-1][0]}. ${r[0][0]}: ${r[k][0]}`,`${s.head[k-1][1]}. ${r[0][1]}: ${r[k][1]}`]);if(q.length&&r[1][0]!==r[2][0])q.at(-1).opts[1].w=[`${r[0][0]}: ${r[3-k][0]}`,`${r[0][1]}: ${r[3-k][1]}`]}));
  if(s.kind==='table')s.rows.forEach((r,i)=>{for(let k=1;k<r.length;k++){const same=s.rows.filter(x=>x[k][0]===r[k][0]).length>1;const why=[r.map((c,j)=>j?`${s.head[j][0]}: ${c[0]}`:c[0]).join('. '),r.map((c,j)=>j?`${s.head[j][1]}: ${c[1]}`:c[1]).join('. ')];
   if(!same&&s.id!=='antidote')add(i+'t'+k,`${s.head[k][0]}: ${r[k][0]}. Which one is it?`,`${s.head[k][1]}: ${r[k][1]}. Đây là gì?`,r[0],others(s.rows.map(x=>x[0]),r[0]),why);
   else if(!(s.id==='antidote'&&k===2))add(i+'r'+k,`${r[0][0]}: ${s.head[k][0].toLowerCase()}?`,`${r[0][1]}: ${s.head[k][1].toLowerCase()}?`,r[k],others(s.rows.map(x=>x[k]),r[k]),why)}});
- return n?pickN(q,n):q}
+ for(const x of q)for(const p of x.opts)if(!p.ok&&!p.w)p.w=say(s,p,x);return n?pickN(q,n):q}
+// What a wrong choice really stands for, read from the same sheet.
+function say(s,p,q){const c=s.cards.find(c=>c.t[0]===p.e);if(c){const k=(q.key.match(/\d([dwuhne])$/)||[])[1]||'h',L=s.lab[k];return[`${L[0]}: ${(c[k]||c.h)[0]}`,`${L[1]}: ${(c[k]||c.h)[1]}`]}
+ const h=(s.harm||[]).find(r=>r[0][0]===p.e);if(h&&/-y\d+$/.test(q.key))return[`Harms: ${h[1][0]}. ${h[2][0]}`,`Gây hại: ${h[1][1]}. ${h[2][1]}`];
+ if(s.kind==='table'){const m=q.key.match(/(\d+)([tr])(\d+)$/);if(!m)return;const k=+m[3];if(m[2]==='t'){const r=s.rows.find(r=>r[0][0]===p.e);return r&&[`${s.head[k][0]}: ${r[k][0]}`,`${s.head[k][1]}: ${r[k][1]}`]}const r=s.rows.filter(r=>r[k][0]===p.e).slice(0,2);return r.length?['This belongs to '+r.map(x=>x[0][0]).join(', ')+'.','Cái này thuộc về '+r.map(x=>x[0][1]).join(', ')+'.']:null}}

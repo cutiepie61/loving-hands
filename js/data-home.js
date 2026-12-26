@@ -1,4 +1,4 @@
-// Rosewood Home: 8 fictional residents. act: give | hold | ask. need: what must be checked before giving.
+// The nursing home: 8 fictional residents. act: give | hold | ask. need: what must be checked before giving.
 const m=(id,name,dose,cls,why,o={})=>({id,name,dose,cls,why,time:'08:00',...o});
 export const RESIDENTS=[
 {id:'rose',room:1,name:'Rose Miller',age:84,sex:'F',dob:'03/14/1942',animal:'rabbit',color:'#f7c6d0',like:['Loves gardening and old jazz.','Thích làm vườn và nhạc jazz xưa.'],
