@@ -1,5 +1,5 @@
 // Shared state, language, speech, spaced repetition, small helpers.
-import {BODY,REGIONS} from './data-body.js';import {PARTS,ABBR,LABS,STEMS} from './data-terms.js';import {NCLEX} from './data-lessons.js';
+import {BODY,REGIONS} from './data-body.js';import {PARTS,ABBR,LABS,STEMS} from './data-terms.js';import {NCLEX} from './data-lessons.js';import {CNAQ,PAT} from './data-vitals.js';
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -49,7 +49,8 @@ for(const p of PARTS)idx.set(p.id,{type:'part',o:p,en:p.p,vi:p.vi,say:p.ex,hint:
 for(const a of ABBR)idx.set(a.id,{type:'abbr',o:a,en:a.a,vi:a.vi,say:a.en,hint:a.en,def:[a.en,a.vi]});
 for(const l of LABS)idx.set(l.id,{type:'lab',o:l,en:l.n,vi:'',say:l.n,hint:`${fmt(l.lo)}–${fmt(l.hi)} ${l.u}`,def:[`Low: ${l.low[0]}. High: ${l.high[0]}.`,`Thấp: ${l.low[1]}. Cao: ${l.high[1]}.`]});
 for(const s of STEMS)idx.set(s.id,{type:'stem',o:s,en:s.s,vi:s.vi,say:s.ex,hint:s.ex,def:[`${s.en}: ${s.w[0]}`,`${s.vi}: ${s.w[1]}`]});
-for(const n of NCLEX)idx.set(n.id,{type:'nclex',o:n,en:n.e,vi:n.v,say:n.e,hint:'',def:[n.opts.filter(o=>o.c).map(o=>o.e).join('; ')+'. '+n.we,n.opts.filter(o=>o.c).map(o=>o.v).join('; ')+'. '+n.wv]});
+const PATQ=PAT.map(([id,,e,v,a,we,wv])=>({id,e,v,opts:[{e:a.split('|')[0],v:a.split('|')[1],c:true}],we,wv}));
+for(const n of[...NCLEX,...CNAQ,...PATQ])idx.set(n.id,{type:'nclex',o:n,en:n.e,vi:n.v,say:n.e,hint:'',def:[n.opts.filter(o=>o.c).map(o=>o.e).join('; ')+'. '+n.we,n.opts.filter(o=>o.c).map(o=>o.v).join('; ')+'. '+n.wv]});
 export const card=id=>idx.get(id),allCards=()=>idx;
 export function fmt(n){return n>=1000?n.toLocaleString('en-US'):String(n)}
 export const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();

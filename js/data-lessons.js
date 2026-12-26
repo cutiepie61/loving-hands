@@ -2,7 +2,8 @@
 const L=(id,unit,en,vi,img,blocks,body=[],q=[])=>({id,unit,t:[en,vi],img,blocks,body,q});
 const p=(e,v)=>({k:'p',e,v}),h=(e,v)=>({k:'h',e,v}),key=(e,v)=>({k:'key',e,v}),im=(s,e,v)=>({k:'img',s,e,v}),li=(...a)=>({k:'l',a}),tb=(head,...rows)=>({k:'t',head,rows});
 // quiz: [question EN, VI, [options EN|VI...], correct index, why EN, why VI]
-export const UNITS=[['map','Finding your way','Bản đồ cơ thể'],['bio','Biology','Sinh học'],['sys','Body systems','Các hệ cơ quan'],['micro','Microbiology','Vi sinh'],['chart','Reading the chart','Đọc hồ sơ bệnh án'],['care','Safe nursing care','Chăm sóc an toàn'],['nclex','NCLEX-RN','NCLEX-RN']];
+import {MORE} from './data-vitals.js';
+export const UNITS=[['map','Finding your way','Bản đồ cơ thể'],['bio','Biology','Sinh học'],['sys','Body systems','Các hệ cơ quan'],['micro','Microbiology','Vi sinh'],['chart','Reading the chart','Đọc hồ sơ bệnh án'],['care','Safe nursing care','Chăm sóc an toàn'],['cna','Vital signs and CNA skills','Vital signs và kỹ năng CNA'],['pop','Public and global health','Public health và global health'],['nclex','NCLEX-RN','NCLEX-RN']];
 export const LESSONS=[
 L('directions','map','Directions on the body','Các hướng trên cơ thể','directions',[
  p('Everything starts from the anatomical position: standing, facing you, palms forward. Left and right always mean the patient\'s left and right, not yours.','Mọi thứ bắt đầu từ tư thế giải phẫu: đứng thẳng, nhìn về phía bạn, lòng bàn tay hướng ra trước. Trái và phải luôn là của NGƯỜI BỆNH, không phải của bạn.'),
@@ -150,7 +151,7 @@ L('record','chart','How to read a medical record','Cách đọc hồ sơ bệnh 
  ['Which is objective data?','Đâu là dữ liệu khách quan (objective)?',['BP 152/88|BP 152/88','"I feel dizzy"|"Tôi chóng mặt"','Pain 7 out of 10|Đau 7/10','"I could not sleep"|"Tôi không ngủ được"'],0,'You measured it. Pain is always subjective.','Bạn đo được. Đau luôn là chủ quan.'],
  ['"PMH: HTN, DM2, CVA 2022." The person had…','"PMH: HTN, DM2, CVA 2022." Người này từng bị…',['High BP, type 2 diabetes, a stroke in 2022|Tăng huyết áp, tiểu đường típ 2, đột quỵ 2022','Heart failure and cancer|Suy tim và ung thư','Three surgeries|Ba ca mổ','Allergies|Dị ứng'],0,'CVA = cerebrovascular accident = stroke.','CVA = tai biến mạch máu não = đột quỵ.']]),
 L('vitals','chart','Vital signs','Dấu hiệu sinh tồn','pulses',[
- tb(['Sign','Usual adult','Người lớn thường','Report'],['Temperature','97–99°F','36,1–37,2°C','≥ 100.4°F (38°C)'],['Pulse','60–100','60–100 lần/phút','new irregular'],['Breathing','12–20','12–20 lần/phút','< 12 or > 20 with distress'],['BP','around 120/80','khoảng 120/80','< 90 systolic, or far from their usual'],['SpO2','95–100%','95–100%','< 90–92%, or below the ordered target']),
+ tb(['Sign','Usual adult','Người lớn thường','Report'],['Temperature','97–99°F','36,1–37,2°C','≥ 100.4°F (38°C), over 100°F in a nursing home'],['Pulse','60–100','60–100 lần/phút','new irregular'],['Breathing','12–20','12–20 lần/phút','< 12 or > 20'],['BP','around 120/80','khoảng 120/80','< 90 systolic, or far from their usual'],['SpO2','95–100%','95–100%','< 90–92%, or below the ordered target']),
  p('Count an irregular pulse for a full 60 seconds at the apex, left 5th intercostal space, midclavicular line.','Mạch không đều: đếm đủ 60 giây ở mỏm tim, khoang liên sườn 5 trái, đường giữa đòn.'),
  key('Cuff too small reads falsely HIGH. No BP on the side of a mastectomy or a dialysis fistula.','Băng quấn quá nhỏ cho số CAO giả. Không đo bên tay đã cắt vú hoặc có cầu nối lọc máu.')],['brachialart','radialart'],[
  ['A cuff that is too small gives a reading that is…','Băng quấn quá nhỏ cho kết quả…',['Falsely high|Cao giả','Falsely low|Thấp giả','Accurate|Chính xác','Zero|Bằng 0'],0,'Small = squeezes too hard = high.','Nhỏ = siết mạnh = cao.'],
@@ -185,6 +186,7 @@ L('nclexguide','nclex','What the NCLEX-RN looks like','NCLEX-RN trông như th�
  h('Six steps of clinical judgment','Sáu bước phán đoán lâm sàng'),li(['Recognize cues: what matters here?','Nhận ra dấu hiệu: điều gì quan trọng?'],['Analyze cues: what could it mean?','Phân tích: có thể là gì?'],['Prioritize hypotheses: what is most urgent?','Ưu tiên: cái nào gấp nhất?'],['Generate solutions: what could I do?','Tìm giải pháp: có thể làm gì?'],['Take action: what will I do first?','Hành động: làm gì trước?'],['Evaluate: did it work?','Lượng giá: có hiệu quả không?']),
  key('Study 45 minutes, rest 5 to 10. Read why the wrong answers are wrong.','Học 45 phút, nghỉ 5 đến 10 phút. Đọc cả lý do các đáp án sai.')],[],[
  ['What is the minimum number of questions?','Số câu tối thiểu là bao nhiêu?',['85|85','60|60','150|150','265|265'],0,'85 to 150 questions.','85 đến 150 câu.']]),
+...MORE,
 ];
 
 // NCLEX-style bank: cat, type (one|sata), stem EN/VI, options [EN,VI,correct], why EN/VI
