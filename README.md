@@ -1,6 +1,6 @@
 # Rosewood Nursing School
 
-A bilingual (English and Vietnamese) nursing school in 3D: a human body atlas, illustrated lessons, medical terminology, quizzes and games, and shifts in a small nursing home with 8 residents and a CNA.
+A bilingual (English and Vietnamese) nursing school in 3D: a human body atlas, illustrated lessons, medical terminology, "how to study" guides for 16 body systems, 25 colour function maps, 26 cheat sheets, quizzes and games, and shifts in a small nursing home with 8 residents and a CNA.
 
 It is a static site with no build step. To run it locally: `python3 -m http.server`, then open `http://localhost:8000`.
 
@@ -15,6 +15,7 @@ Non-commercial use only, because of the OpenStax images.
   - Z-Anatomy (z-anatomy.com) by Kousaku Okubo and Gauthier Kervyn, based on BodyParts3D, CC BY-SA 4.0, modified by Campvs AI, via [Campvs/z-anatomy-glb](https://github.com/Campvs/z-anatomy-glb)
   - Écorché by [Charleeh](https://github.com/Charleeh/ecorche), CC BY-SA 4.0
   - HuBMAP Human Reference Atlas 3D Reference Organ Set, female, v1.5 (Browne and Schlehlein), CC BY 4.0
+- `maps/`: function maps rendered from the models above, CC BY-SA 4.0.
 - `img/`: photos and diagrams from OpenStax [Anatomy and Physiology 2e](https://openstax.org/details/books/anatomy-and-physiology-2e) and [Microbiology](https://openstax.org/details/books/microbiology), resized, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - `lib/`: three.js and meshoptimizer, MIT.
 - Fonts: Baloo 2 and Nunito, SIL Open Font License.

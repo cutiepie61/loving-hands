@@ -40,6 +40,8 @@ export class Atlas{
    if(this.dead)return;for(const m of man)if(m.g===g){const vb=new Uint8Array(m.vc*12),ib=new Uint8Array(m.ic*4);MeshoptDecoder.decodeVertexBuffer(vb,m.vc,12,buf.subarray(m.off,m.off+m.vl));MeshoptDecoder.decodeIndexBuffer(ib,m.ic,4,buf.subarray(m.off+m.vl,m.off+m.vl+m.il));
      const i16=new Int16Array(vb.buffer),pos=new Float32Array(m.vc*3),nor=new Int8Array(m.vc*3);for(let i=0;i<m.vc;i++)for(let k=0;k<3;k++){pos[i*3+k]=i16[i*6+k]/16000;nor[i*3+k]=i16[i*6+3+k]>>8}
      const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pos,3));ge.setAttribute('normal',new T.BufferAttribute(nor,3,true));ge.setIndex(new T.BufferAttribute(m.vc<65536?Uint16Array.from(new Uint32Array(ib.buffer)):new Uint32Array(ib.buffer),1));
+     // The source retina mesh also carries the wrist retinacula: keep only what sits in the head.
+     if(m.id==='retina'){const ix=[...ge.index.array],k=[];for(let i=0;i<ix.length;i+=3)if(pos[ix[i]*3+1]>1.5)k.push(ix[i],ix[i+1],ix[i+2]);const used=[...new Set(k)],at=new Map(used.map((v,i)=>[v,i])),p2=new Float32Array(used.length*3),n2=new nor.constructor(used.length*3);used.forEach((v,i)=>{for(let c=0;c<3;c++){p2[i*3+c]=pos[v*3+c];n2[i*3+c]=nor[v*3+c]}});ge.setAttribute('position',new T.BufferAttribute(p2,3));ge.setAttribute('normal',new T.BufferAttribute(n2,3,true));ge.setIndex(k.map(v=>at.get(v)))}
      const me=new T.Mesh(ge,this.base(m));me.userData=m;m.key=m.id||'x:'+m.sys+':'+m.name;this.root.add(me);this.items.push(me)}}));
   this.paint()}
  async setLayers(list){this.on=new Set(list);const gs=[...new Set(list.map(groupOf))];await this.load(gs);this.paint()}
