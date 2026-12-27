@@ -1,7 +1,7 @@
 // The nursing home: a small open-roof nursing home drawn with three.js.
 import * as T from 'three';
 import {OrbitControls} from '../lib/OrbitControls.js';
-import {RESIDENTS} from './data-home.js';import {S,esc,bi} from './core.js';
+import {RESIDENTS} from './data-home.js';import {NIGHT} from './data-report.js';import {S,esc,bi} from './core.js';
 const G={},M={};
 // Soft, plush surfaces: a little sheen on every coat and blanket.
 const mat=c=>M[c]??=new T.MeshPhysicalMaterial({color:c,roughness:.78,sheen:.55,sheenRoughness:.45,sheenColor:new T.Color('#ffffff')});
@@ -61,6 +61,7 @@ export class Ward{
   s.add(box(.5,.42,1.5,'#e9c3a4',7.35,.05,.2,.06));for(let i=0;i<4;i++)s.add(sph(.15,'#7fbf8e',7.35,.6,-.35+i*.37,1,1.1,1),sph(.075,['#ff7f9d','#ffd34a','#c99bff','#ff9a5a'][i],7.3,.77,-.35+i*.37));
   // nurse station and medicine cart
   s.add(box(2.5,.72,.55,'#fff',0,.05,-.15,.2),box(2.6,.09,.68,'#e2406c',0,.77,-.15,.2),box(.5,.36,.05,'#46333f',-.45,.9,-.15,.03),box(.42,.27,.02,'#a9e2df',-.45,.94,-.115,.01),box(.36,.03,.26,'#ffe59b',.45,.87,-.1,.02),cyl(.07,.06,.14,'#6fbdb6',.95,.87,-.15));
+  s.add(box(.95,.07,.46,'#d99f86',-3.9,.62,-.88,.05),box(.07,.6,.38,'#e9c3a4',-4.3,.03,-.88,.02),box(.07,.6,.38,'#e9c3a4',-3.5,.03,-.88,.02),box(.56,.4,.05,'#46333f',-3.9,.8,-.96,.03),box(.48,.31,.02,'#a9e2df',-3.9,.845,-.925,.01),box(.1,.12,.08,'#46333f',-3.9,.69,-.97,.02),box(.4,.03,.15,'#fff',-3.95,.69,-.74,.02),sph(.04,'#e2406c',-3.62,.71,-.74,1,.6,1.3));this.pc={position:new T.Vector3(-3.9,0,-.88)};
   const cart=this.cart=new T.Group();cart.add(box(.62,.62,.42,'#7ccac3',0,.14,0,.06),box(.66,.05,.46,'#fff',0,.77,0,.06));for(let j=0;j<3;j++)cart.add(box(.5,.14,.02,'#fff',0,.2+j*.18,.215,.01));for(const a of[-.23,.23])cart.add(sph(.06,'#46333f',a,.08,.14),sph(.06,'#46333f',a,.08,-.14));cart.add(cyl(.06,.06,.14,'#ff9db4',-.15,.82,0),cyl(.05,.05,.11,'#ffd76e',.03,.82,.05),cyl(.05,.05,.12,'#fff',.18,.82,-.04));cart.position.set(3.9,0,-.86);s.add(cart);
   const fixed=[...s.children].filter(x=>x.isMesh);
   const mia=this.mia=critter('bear','#b98a6a',{cloth:'#5cb8b2'});mia.position.set(-1.9,.05,.55);mia.rotation.y=.4;s.add(mia);
@@ -91,13 +92,13 @@ export class Ward{
    else if(o.st==='go'){if(!this.walk(o,dt,t)){o.st='there';stride(c,t,false);c.position.y=.05;c.rotation.y={tea:o.id==='maria'?1.2:o.id==='rose'?-1.35:0,flowers:Math.PI/2,chat:-.6,lap:-1.4}[o.what]}}
    else if(o.st==='there'){o.stay-=dt;j.head.rotation.y=.4*Math.sin(t*.9+o.ph);j.head.rotation.x=.08*Math.sin(t*1.6);if(o.what==='tea'){j.ar.rotation.x=-1.2-.7*Math.max(0,Math.sin(t*.9+o.ph));}else if(o.what==='flowers')j.ar.rotation.x=-1.3+.15*Math.sin(t*3);else if(o.what==='chat')j.al.rotation.x=-.7+.4*Math.sin(t*4);if(o.stay<0||this.at===o.id){o.st='back';o.path=o.back;if(!o.hold)j.ar.rotation.x=j.al.rotation.x=0}}
    else if(o.st==='back'){if(this.at===o.id)o.v=3.2;if(!this.walk(o,dt,t))this.bed(o)}}
-  blink(this.grace,t,1.3);this.grace.userData.j.head.rotation.y=.3*Math.sin(t*.6);this.grace.position.y=.05;
+  if(this.nt)this.nt.forEach((c,i)=>{const j=c.userData.j,sp=(t%7<4)===!i;blink(c,t,i*1.9);j.head.rotation.x=sp?.07*Math.sin(t*6):0;j.ar.rotation.x=sp?-.8-.35*Math.sin(t*3.2):0});blink(this.grace,t,1.3);this.grace.userData.j.head.rotation.y=.3*Math.sin(t*.6);this.grace.position.y=.05;
   for(const o of this.staff){blink(o.c,t,o.ph);if(o.c===this.mia&&this.near==='mia'){stride(o.c,t,false);o.c.rotation.y=Math.atan2(this.me.position.x-o.c.position.x,this.me.position.z-o.c.position.z);continue}if(o.path.length){if(!this.walk(o,dt,t)||!o.path.length){stride(o.c,t,false);if(o.look!=null)o.c.rotation.y=o.look;else if(o.c===this.mia)o.c.rotation.y=.4}continue}o.wait-=dt;const j=o.c.userData.j;if(!o.c.userData.hold){const w=o.wait%3;j.ar.rotation.x=o.at?-1.1-.25*Math.sin(t*3):0;j.head.rotation.y=.25*Math.sin(t*.8+o.ph)}if(o.wait>0)continue;j.ar.rotation.x=o.c.userData.hold?-1.1:0;const[a,b,back]=o.stops(),m=o.c.position;const pre=o.at?[o.at,[o.at[0],a[1]]]:[[m.x,a[1]]];const leave=o.out&&Math.random()<.35;if(leave){o.path=[...pre,o.out];o.at=null;o.look=null;o.wait=3+Math.random()*4;continue}o.path=[...pre,a,...(b?[[a[0],b[1]-.1],[b[0],b[1]]]:[])];o.at=b?[a[0],b[1]-.1]:null;o.look=b?Math.atan2(b[2]-b[0],-.6):0;o.wait=3+Math.random()*4}
   // now and then someone says something
   this.nextSay-=dt;if(this.nextSay<0){if(this.talk){this.talk=null;this.bub.hidden=true;this.nextSay=3+Math.random()*4}else if(this.at==null){const pool=[...this.people.filter(o=>o.st==='there'),...this.staff.filter(o=>o.at&&!o.path.length),...this.people.filter(o=>o.st==='bed')].slice(0,3),o=pool[Math.random()*pool.length|0];if(o){this.talk=o;this.bub.innerHTML=bi(...LINES[Math.random()*LINES.length|0]);this.bub.hidden=false}this.nextSay=3.6}else this.nextSay=2}}
  bed(o){const c=o.c,j=c.userData.j;o.st='bed';o.v=null;o.path=[];o.wait=9+Math.random()*12;c.userData.hold=0;if(o.aid)o.aid.visible=false;c.position.copy(c.userData.home);c.rotation.set(0,0,0);for(const k of['al','ar','ll','lr','head'])j[k].rotation.set(0,0,0)}
  setAlive(on){this.alive=on;if(!on){this.bub.hidden=true;this.talk=null}this.draw()}
- size(){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;this.r.setSize(w,h,false);this.r.domElement.style.cssText+=';width:100%;height:100%';this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(this.playing)this.follow(true);else if(!this.at)this.home(true);this.draw()}
+ size(){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;this.r.setSize(w,h,false);this.r.domElement.style.cssText+=';width:100%;height:100%';this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(this.playing)this.follow(true);else if(this.fs)this.focusAt(...this.fs);else if(!this.at)this.home(true);this.draw()}
  fly(p,c,now){if(now||matchMedia('(prefers-reduced-motion:reduce)').matches){this.cam.position.copy(p);this.ctl.target.copy(c);this.ctl.update();return this.draw()}this.f={a:this.cam.position.clone(),b:p,c:this.ctl.target.clone(),d:c,t:performance.now()};this.draw()}
  home(now){this.at=null;const a=this.cam.aspect,d=Math.max(21,33/a);const c=new T.Vector3(0,0,.2);this.fly(new T.Vector3(0,.86,.62).normalize().multiplyScalar(Math.min(34,d)).add(c),c,now)}
  go(id){this.at=id;const w=this.people.find(o=>o.id===id);if(w&&w.st!=='bed'){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!this.alive)this.bed(w)}const p=this.pos[id];
@@ -105,17 +106,21 @@ export class Ward{
  // a fall: the resident lies on the floor beside the bed until help comes
  fallen(id,on){this.down=on?id:null;const w=this.people.find(o=>o.id===id);if(w)this.bed(w);const c=this.crit[id],h=c.userData.home;if(on){c.position.set(h.x+1.35,.36,h.z+.9);c.rotation.set(-1.45,0,.5)}else{c.position.copy(h);c.rotation.set(0,0,0)}this.draw()}
  // ---- the student walks the nurse: thumb pad, arrow keys, or a tap on the place to go
- play(on){if(this.playing===on)return;this.playing=on;this.ctl.enablePan=!on;this.keys={};this.pad=null;this.path=[];if(on){this.at=null;this.follow()}else{this.near=null;this.bub.hidden=true;this.talk=null}this.draw()}
+ play(on){if(on)this.fs=null;if(this.playing===on)return;this.playing=on;this.ctl.enablePan=!on;this.keys={};this.pad=null;this.path=[];if(on){this.at=null;this.follow()}else{this.near=null;this.bub.hidden=true;this.talk=null}this.draw()}
  follow(now){const m=this.me.position,c=new T.Vector3(m.x,.6,m.z),d=this.cam.aspect<.8?18.5:13;this.fly(new T.Vector3(0,.86,.66).normalize().multiplyScalar(d).add(c),c,now)}
+ // a closer look at the people talking, beside the text panel
+ focusAt(x,z,k=.85){if(x===null){if(this.fs){this.fs=null;this.home(true)}return}if(x===undefined){x=this.me.position.x;z=this.me.position.z}this.fs=[x,z,k];const c=new T.Vector3(x,.75,z),d=(this.cam.aspect<1.1?7.5:8)*k;this.fly(new T.Vector3(0,.5,.86).normalize().multiplyScalar(d).add(c),c,true)}
+ // the night RN and CNA stay for the report, then go home
+ night(on){if(!!this.nt===on)return;const s=this.scene;if(on){this.nt=[NIGHT.rn,NIGHT.cna].map((o,i)=>{const c=critter(o.animal,o.color,{cloth:o.cloth});c.position.set(i?-1.05:-.1,.05,i?.85:.8);c.rotation.y=i?.5:.35;s.add(c);return c});this.me.position.set(1.05,.05,.95);this.me.rotation.y=-.55;this.mia.position.x=Math.min(this.mia.position.x,-2.6)}else{this.nt.forEach(c=>s.remove(c));this.nt=null}this.draw()}
  pause(on){this.paused=on;if(!on){this.pt=0;this.draw()}}
- solid(){if(this.sol)return this.sol;const L=[[0,-.15,1.3,.34],[3.9,-.86,.33,.24],[-6.95,.1,.44,.44],[-6.95,-.72,.2,.2],[7.35,.2,.26,.76]];for(const k in this.pos){const p=this.pos[k],w=p.back?-1.22:1.62;L.push([p.x-1.27,w,.675,.07],[p.x+1.33,w,.6,.07],[p.x+1.95,p.cz,.05,1.68],[p.x-1.95,p.cz,.05,1.68],[p.bx,p.bz-.27,.6,1.15],[p.nx,p.nz,.25,.23],[p.x+1.47,p.cz-1.02,.3,.3])}return this.sol=L}
+ solid(){if(this.sol)return this.sol;const L=[[0,-.15,1.3,.34],[-3.9,-.88,.48,.23],[3.9,-.86,.33,.24],[-6.95,.1,.44,.44],[-6.95,-.72,.2,.2],[7.35,.2,.26,.76]];for(const k in this.pos){const p=this.pos[k],w=p.back?-1.22:1.62;L.push([p.x-1.27,w,.675,.07],[p.x+1.33,w,.6,.07],[p.x+1.95,p.cz,.05,1.68],[p.x-1.95,p.cz,.05,1.68],[p.bx,p.bz-.27,.6,1.15],[p.nx,p.nz,.25,.23],[p.x+1.47,p.cz-1.02,.3,.3])}return this.sol=L}
  hits(x,z){const R=.2;if(Math.abs(x)>7.62||z<-4.2||z>4.62)return true;return this.solid().some(([a,b,w,d])=>Math.abs(x-a)<w+R&&Math.abs(z-b)<d+R)}
  roomAt(m=this.me.position){for(const k in this.pos){const p=this.pos[k];if(Math.abs(m.x-p.x)<1.95&&(p.back?m.z<-1.35:m.z>1.75))return k}return null}
- look(){const m=this.me.position,k=this.roomAt();if(k)return k;const L=[['grace',0,.35,1.25],['tea',-6.6,.5,1.1],['flowers',6.9,.4,1],['mia',this.mia.position.x,this.mia.position.z,1.15]];return L.find(([,x,z,d])=>Math.hypot(m.x-x,m.z-z)<d)?.[0]||null}
+ look(){const m=this.me.position,k=this.roomAt();if(k)return k;const L=[['grace',0,.35,1.25],['pc',-3.9,-.2,.95],['tea',-6.6,.5,1.1],['flowers',6.9,.4,1],['mia',this.mia.position.x,this.mia.position.z,1.15]];return L.find(([,x,z,d])=>Math.hypot(m.x-x,m.z-z)<d)?.[0]||null}
  way(x,z,room){const m=this.me.position,V=(a,b)=>new T.Vector3(a,.05,b),here=this.roomAt(),P=[];if(here&&here!==room)for(const q of this.door(this.pos[here]))P.push(V(...q));if(!here||here!==room){const from=P.at(-1)||m;if(room){const d=this.door(this.pos[room]).reverse();P.push(V(from.x,.7),V(d[0][0],.7),...d.map(q=>V(...q)))}else if(Math.abs(z-from.z)>.3||z<.45)P.push(V(from.x,.7),V(x,.7))}P.push(V(x,z));return P}
  walk2(P,done){if(matchMedia('(prefers-reduced-motion:reduce)').matches){this.me.position.copy(P.at(-1));this.path=[];this.sense();this.follow(true);return done?.()}this.path=P;this.arrive=done;this.draw()}
  walkPt(x,z){x=Math.max(-7.5,Math.min(7.5,x));z=Math.max(-.95,Math.min(1.35,z));if(z<.45&&Math.abs(x)<1.6)z=.5;if(this.hits(x,z))z=.7;this.walk2(this.way(x,z,null))}
- walkTo(k,done){const p=this.pos[k];if(p)return this.walk2(this.way(p.x+.62,p.sz,k),done);const q={grace:[.1,.55],tea:[-6.1,.7],flowers:[6.75,.7],mia:[this.mia.position.x+.7,.7]}[k];this.walk2(this.way(...q,null),done)}
+ walkTo(k,done){const p=this.pos[k];if(p)return this.walk2(this.way(p.x+.62,p.sz,k),done);const q={grace:[.1,.55],tea:[-6.1,.7],pc:[-3.9,-.32],flowers:[6.75,.7],mia:[this.mia.position.x+.7,.7]}[k];this.walk2(this.way(...q,null),done)}
  sense(){const n=this.playing?this.look():null;if(n!==this.near){this.near=n;this.onNear?.(n)}}
  mark(k){this.mkId=k;this.mk.visible=!!k;this.draw()}
  // a fall: the resident lies on the floor beside the bed until help comes
