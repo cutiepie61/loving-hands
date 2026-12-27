@@ -1,6 +1,6 @@
 // One large patient in bed, the same animals as on the ward, with signs you can see: breathing speed, sweat, chills, a drooping face.
 import * as T from 'three';
-import {critter,box,cyl,sph,mat,blink} from './ward.js';
+import {critter,box,cyl,sph,mat,blink,stride} from './ward.js';
 import {renderer,light} from './look.js';
 import {OrbitControls} from '../lib/OrbitControls.js';
 import {S,bi} from './core.js';
@@ -34,9 +34,11 @@ class Patient{
     const wm=new T.MeshBasicMaterial({color:'#8fc6e8',transparent:true,opacity:.75});this.own.push(wm);this.waves=[0,1,2].map(i=>{const g=new T.TorusGeometry(.13+i*.085,.013,8,24,1.3);this.own.push(g);const m=new T.Mesh(g,wm);m.position.set(.34,-.15,.36);m.rotation.z=-.65;m.visible=false;h.add(m);return m});
     const c2=this.ctl=new OrbitControls(this.cam,r.domElement);Object.assign(c2,{enableDamping:true,enablePan:false,enableZoom:false,minAzimuthAngle:-.9,maxAzimuthAngle:.9,minPolarAngle:.7,maxPolarAngle:1.45});r.domElement.style.touchAction='pan-y';c2.addEventListener('change',()=>this.draw());
     this.show(o.signs||[]);this.still=S.still||matchMedia('(prefers-reduced-motion:reduce)').matches;this.ro=new ResizeObserver(()=>this.size());this.ro.observe(host);this.vis=()=>this.draw();document.addEventListener('visibilitychange',this.vis);this.size()}
+  // the charge nurse leans in when a choice is not safe, then steps out again
+  visit(on){if(on&&!this.gr){const g=this.gr=critter('elephant','#b9c3d6',{cloth:'#7a5bb5'});g.scale.setScalar(1.15);g.position.set(-4,0,-.45);g.rotation.y=.45;this.scene.add(g)}this.gx=on?-1.5:-4.4;if(this.gr&&this.still)this.gr.position.x=this.gx;this.draw()}
   has(k){return(this.o.all||this.o.signs||[]).includes(k)}
   show(list,rr){this.on=new Set(list);if(rr)this.o.rr=rr;const f=this.on;this.cheek.opacity=f.has('flush')?.62:0;this.cheek.color.set('#e8455a');if(f.has('pale')||f.has('blue')){this.cheek.opacity=.5;this.cheek.color.set(f.has('blue')?'#8aa0cf':'#fff6ee')}this.spots.forEach(m=>m.visible=f.has('spots'));this.waves.forEach(m=>m.visible=f.has('wheeze'));this.lip.rotation.z=f.has('droop')?-.55:0;this.lip.position.x=f.has('droop')?-.02:0;this.lip.scale.y=f.has('well')?-1:1;if(f.has('well'))this.lip.position.y=-.14;this.draw()}
-  size(){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));this.r.setSize(w,h,false);this.cam.aspect=w/h;const k=Math.max(1,1.12/(w/h));this.cam.position.set(1.15*k,1.45+1.25*k,-.5+4.5*k);this.ctl.target.set(0,1.45,-.55);this.cam.updateProjectionMatrix();this.ctl.update();this.draw()}
+  size(){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));this.r.setSize(w,h,false);this.cam.aspect=w/h;const top=this.o.top||0,k=Math.max(1,1.12/(w/h))*(top?1.2:1);if(top)this.cam.setViewOffset(w,h,0,-top*.55,w,h);this.cam.position.set(1.15*k,1.45+1.25*k,-.5+4.5*k);this.ctl.target.set(0,1.45,-.55);this.cam.updateProjectionMatrix();this.ctl.update();this.draw()}
   draw(){if(this.q||this.dead||document.hidden)return;this.q=requestAnimationFrame(t=>{this.q=0;this.frame(t/1000)})}
   frame(t){if(this.dead||!this.host.isConnected)return;const f=this.on,j=this.j,c=this.c;if(!this.still){const b=Math.sin(t*this.o.rr/60*Math.PI*2),deep=f.has('deep')?1.7:1;j.body.scale.set(1.22+.035*b*deep,1,1.05+.07*b*deep);this.bl.scale.y=1+.03*b*deep;j.head.position.y=1.03+.012*b*deep;
       const sh=f.has('shake')||f.has('chill')?Math.sin(t*38)*.012:0;c.position.x=sh;j.al.rotation.x=-.9+(f.has('shake')?Math.sin(t*31)*.09:0);j.ar.rotation.x=-.9+(f.has('shake')?Math.sin(t*33+1)*.09:0);
@@ -45,6 +47,7 @@ class Patient{
       if(f.has('tired')||f.has('sleep')){for(const e of j.eyes)e.scale.y=.013;j.shine.forEach(e=>e.visible=false)}else if(f.has('wide')){for(const e of j.eyes)e.scale.y=.064}else blink(c,t);
       this.drops.forEach((m,i)=>{m.visible=f.has('sweat');const u=(t*.45+i/6)%1,s=i%2?1:-1;m.position.set(s*(.17+i*.02),.26-u*.42,.36-i*.012+Math.sin(u*3)*.05)});this.waves.forEach((m,i)=>m.material.opacity=.35+.4*Math.max(0,Math.sin(t*4-i)));
       if(f.has('cough')){const u=t%3;if(u<.5){j.head.rotation.x=.3*Math.sin(u*25)}}}
+    if(this.gr){const g=this.gr,d=this.gx-g.position.x,go=Math.abs(d)>.05;g.position.x+=Math.sign(d)*Math.min(Math.abs(d),.075);if(!this.still){g.position.y=go?Math.abs(Math.sin(t*9))*.06:0;stride(g,t,go);if(!go&&this.gx>-3){g.userData.j.ar.rotation.x=-2+.3*Math.sin(t*9);g.userData.j.head.rotation.z=.07*Math.sin(t*4.5)}blink(g,t,2)}}
     if(this.ctl.update()||!this.still)this.draw();this.r.render(this.scene,this.cam)}
   dispose(){this.dead=true;cancelAnimationFrame(this.q);this.ro.disconnect();document.removeEventListener('visibilitychange',this.vis);this.ctl.dispose();this.own.forEach(x=>x.dispose());this.r.domElement.remove()}
 }
