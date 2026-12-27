@@ -1,7 +1,7 @@
 /* Isometric theme: every control is a solid with a face, a bottom and a right side in three shades. */
 :root{--sun:light-dark(#ffd98a,#5c3a1c);--ph1:light-dark(#fff3cf,#4a2436);--ph2:light-dark(#ffe0e8,#5a2b41);--ph3:#ffe9ee;--glow:light-dark(#fff4f6,#4d2539);--bg:light-dark(#ffeef1,#1f0f18);--bg2:light-dark(#ffdfe6,#2a1521);--field:light-dark(#ffc4d3,#451a2d);--dep:light-dark(#e9a5b7,#120810);--dep2:light-dark(#d98aa0,#0a0408);--cd1:light-dark(#961b39,#b63f60);--cd2:light-dark(#7a142d,#8f2c49);--md1:light-dark(#0f5753,#3f9c93);--md2:light-dark(#0b4441,#2c766f);--d:7px}
 body{background:var(--bg)}
-main{background:linear-gradient(150deg,var(--bg) 0 31%,var(--bg2) 31% 58%,var(--bg) 58% 82%,var(--bg2) 82%) fixed}
+main{--bgs:color-mix(in srgb,var(--bg2) 55%,var(--bg));background:linear-gradient(150deg,var(--bg) 0 24%,var(--bgs) 34% 54%,var(--bg) 66% 84%,var(--bgs) 94%) fixed}
 #top{background:var(--field)}
 .btn,.card,.lc,.plan a,.opt,.key,.tile,.flash,.mem button,.idc,.bub,.med,.vit div,.termrow,.chip,.srch,.typ,.tag,.why,.mon,.seg,.seg button,#nav a,.ic,.tabs button,.slot,.stage.q3,.les figure,table,dialog,.tipb,.pin,.ov button,.hud>*,.light h3+div,.light div:last-child,.lst button,.bar,.bar i,.les figcaption,#toast,.idc .face,.qimg{border-radius:4px}
 .grid{gap:28px 26px}.plan{gap:16px;padding-right:7px}.opts{gap:16px;padding-right:7px}.row{gap:14px}.tiles{gap:14px}
@@ -153,9 +153,15 @@ dialog[open]{box-shadow:8px 8px 0 #0005}
 .addc{padding:16px 18px;margin:0 8px 8px 0}.addc h3{margin:0 0 8px}.addc .row{display:flex;gap:10px;flex-wrap:wrap}
 .adds{margin:10px 0 16px;padding-left:22px}.adds li{margin:0 0 10px;line-height:1.45}
 .pcode{width:100%;font:600 13px/1.3 ui-monospace,monospace;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);word-break:break-all;resize:vertical}
-.addc h3 small{display:block;font-weight:600;font-size:.82em;color:var(--mute);line-height:1.25}
+.addc h3 small{display:block;font-weight:600;font-size:max(13px,.82em);color:var(--mute);line-height:1.25}
 .ntree{display:block;width:100%;max-width:420px;height:auto;margin:6px 0 12px;color:var(--ink)}
 .nsec{margin:0 8px 24px 0}.nsec h2{margin:0 0 6px}
 .chip[style*="--nc"][aria-pressed=true]{background:var(--nc);border-color:var(--nc);color:#fff}
 .nlist{margin:4px 0 16px}.nlist>div{margin:0 0 12px}.nlist dt{font:800 max(13px,calc(14px*var(--z))) var(--body);color:var(--cherry);margin:0}.nlist dd{margin:2px 0 0}
-.chips .chip small{display:block;font-weight:600;font-size:.85em;opacity:.85}
+.chips .chip small{font-weight:600;font-size:max(13px,.85em);opacity:.85}
+
+/* calmer reading: one column of text, steadier rhythm */
+.wrap>p,.wrap>ul,.wrap>ol,.les>p{max-width:70ch}
+.wtc{padding:16px 18px;margin:0 8px 22px 0}.wtc h2{margin:0 0 6px}
+.wtree{display:block;width:100%;max-width:420px;height:auto;margin:4px auto 6px;color:var(--ink)}
+.wtm{margin:2px 0 12px}.wtm b{font:800 calc(19px*var(--z)) var(--head)}
