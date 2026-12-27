@@ -29,7 +29,7 @@ export function qLab(l){const z=Math.random()*3|0,sp=l.hi-l.lo;let v=z===0?l.lo-
  return{key:l.id,e:`${l.n}: ${fmt(v)} ${l.u}. Usual range ${fmt(l.lo)}–${fmt(l.hi)}. What do you think?`,v:`${l.n}: ${fmt(v)} ${l.u}. Bình thường ${fmt(l.lo)}–${fmt(l.hi)}. Bạn nghĩ gì?`,opts:[o('Low: '+l.low[0],'Thấp: '+l.low[1],st===0),o('Normal','Bình thường',st===1),o('High: '+l.high[0],'Cao: '+l.high[1],st===2)],keep:1,why:st===1?['Inside the range.','Nằm trong khoảng bình thường.']:[(st?'High: ':'Low: ')+m[0],(st?'Cao: ':'Thấp: ')+m[1]]}}
 export function qStem(s){const ot=pickN(STEMS.filter(x=>x!==s),3);return{key:s.id,e:`A drug name ends in ${s.s}. What group is it?`,v:`Tên thuốc kết thúc bằng ${s.s}. Thuộc nhóm nào?`,opts:[o(s.en,s.vi,1),...ot.map(x=>o(x.en,x.vi,0,[`Those end in ${x.s}: ${x.ex}.`,`Nhóm đó kết thúc bằng ${x.s}: ${x.ex}.`]))],why:[`${s.ex}. Watch: ${s.w[0]}`,`${s.ex}. Theo dõi: ${s.w[1]}`]}}
 export const qN=n=>more({key:n.id,cat:n.cat,sata:n.opts.filter(x=>x.c).length>1,e:n.e,v:n.v,opts:n.opts.map(x=>o(x.e,x.v,x.c)),why:[n.we,n.wv]},n.id.startsWith('c_')?n.id:'n'+NCLEX.indexOf(n));
-export const qLes=q=>more({key:q.key,e:q[0],v:q[1],opts:q[2].map((x,i)=>{const[a,b]=x.split('|');return o(a,b,i===q[3])}),why:[q[4],q[5]]},q.wk||q.key);
+export const qLes=q=>more({key:q.key,e:q[0],v:q[1],opts:q[2].map((x,i)=>{const[a,b]=x.split('|');return o(a,b,i===q[3],q.wy?.[i])}),why:[q[4],q[5]]},q.wk||q.key);
 for(const l of LESSONS)(l.q||[]).forEach((q,i)=>q.wk??=q.key||l.id+'-'+i);
 // Vital sign questions: a random reading for CNAs, a whole pattern for nurses.
 const rnd=(a,b,d=0)=>+(a+Math.random()*(b-a)).toFixed(d),one=a=>a[Math.random()*a.length|0];
@@ -112,4 +112,5 @@ export const TESTS=[
 ['abbr','Chart abbreviations, 12 questions','Viết tắt trong hồ sơ, 12 câu',()=>pickN(ABBR,12).map(qAbbr)],
 ['labs','Lab values, 10 questions','Đọc xét nghiệm, 10 câu',()=>pickN(LABS,10).map(qLab)],
 ['drugs','Medicine name endings, 10 questions','Đuôi tên thuốc, 10 câu',()=>pickN(STEMS,10).map(qStem)],
+['course','Nursing school courses, 20 questions','Các môn nursing school, 20 câu',()=>pickN(LESSONS.filter(l=>l.course).flatMap(l=>l.q),20).map(qLes)],
 ['lessons','All lessons, 15 questions','Tất cả bài học, 15 câu',()=>pickN(LESSONS.flatMap(l=>l.q),15).map(qLes)]];

@@ -195,9 +195,10 @@ export function microModel(key){seed=7+key.length*31;bag=[];const b=B[key](),mat
   const pts=L=>{g.updateMatrixWorld(true);const o=[];for(const p of L){const x=new T.Box3().setFromObject(p),a=x.min,c=x.max;for(const i of[a.x,c.x])for(const j of[a.y,c.y])for(const k of[a.z,c.z])o.push(V(i,j,k))}return o};
   let on=null;const owner=new Map();b.parts.forEach((p,i)=>p.traverse(o=>{if(o.material){const s=owner.get(o.material)||new Set();s.add(i);owner.set(o.material,s)}}));(b.extra||[]).forEach(p=>p.traverse(o=>{if(o.material)owner.set(o.material,new Set([-1]))}));
   const P=new T.Plane(V(0,0,-1),9);
-  return{g,parts:b.parts.map((_,i)=>({i})),dir:b.dir,names:names.map(n=>[n.e,n.v]),say:i=>names[i].e,text:i=>names[i].ne?[names[i].ne,names[i].nv||names[i].ne]:null,near:b.near||.3,coded:false,say4:b.say4,move:'spin',points:()=>pts([...b.parts,...(b.extra||[])]),partPoints:i=>pts([b.parts[i]]),anchor:(i,q)=>b.parts[i].localToWorld(q.copy(b.parts[i].userData.a)),apart:b.apart,
-    cut:k=>{const x=new T.Box3().setFromObject(g);P.constant=x.max.z-(x.max.z-x.min.z)*k*.98;mats.forEach(m=>{m.clippingPlanes=k?[P]:null;m.needsUpdate=true})},
+  return{g,parts:b.parts.map((_,i)=>({i})),dir:b.dir,names:names.map(n=>[n.e,n.v]),say:i=>names[i].e,text:i=>names[i].ne?[names[i].ne,names[i].nv||names[i].ne]:null,near:b.near||.3,coded:false,say4:b.say4,move:'spin',points:()=>pts([...b.parts,...(b.extra||[])]),partPoints:i=>pts([b.parts[i]]),anchor:(i,q)=>b.parts[i].localToWorld(q.copy(b.parts[i].userData.a)),apart:b.apart,stage:b.stage,
+    cut:b.stage?null:k=>{const x=new T.Box3().setFromObject(g);P.constant=x.max.z-(x.max.z-x.min.z)*k*.98;mats.forEach(m=>{m.clippingPlanes=k?[P]:null;m.needsUpdate=true})},
     paint:({sel})=>{for(const[m,s]of owner){const k=m.userData.k||(m.userData.k={tr:m.transparent,op:m.opacity,dw:m.depthWrite});const fade=sel>=0&&!s.has(sel);Object.assign(m,fade?{transparent:true,opacity:Math.min(k.op,.13),depthWrite:false}:{transparent:k.tr,opacity:k.op,depthWrite:k.dw});m.needsUpdate=true}},
     only:i=>{b.parts.forEach((p,k)=>p.visible=k===i);(b.extra||[]).forEach(p=>p.visible=false)},
     tick:t=>{b.ticks.forEach(f=>f(t));return !!b.still},dispose:()=>{g.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});mats.length=0}}}
 useMicro(microModel);
+export{V,TAU,rr,mat,clear,mesh,ball,tube,rod,inst,reset,part,rbc,B};

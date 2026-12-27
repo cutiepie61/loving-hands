@@ -2,8 +2,8 @@
 const L=(id,unit,en,vi,img,blocks,body=[],q=[])=>({id,unit,t:[en,vi],img,blocks,body,q});
 const p=(e,v)=>({k:'p',e,v}),h=(e,v)=>({k:'h',e,v}),key=(e,v)=>({k:'key',e,v}),im=(s,e,v)=>({k:'img',s,e,v}),li=(...a)=>({k:'l',a}),tb=(head,...rows)=>({k:'t',head,rows});
 // quiz: [question EN, VI, [options EN|VI...], correct index, why EN, why VI]
-import {MORE} from './data-vitals.js';
-export const UNITS=[['map','Finding your way','Bản đồ cơ thể'],['bio','Biology','Sinh học'],['sys','Body systems','Các hệ cơ quan'],['micro','Microbiology','Vi sinh'],['chart','Reading the chart','Đọc hồ sơ bệnh án'],['care','Safe nursing care','Chăm sóc an toàn'],['cna','Vital signs and CNA skills','Vital signs và kỹ năng CNA'],['pop','Public and global health','Public health và global health'],['nclex','NCLEX-RN','NCLEX-RN']];
+import {MORE} from './data-vitals.js';import {parse} from './data-guides.js';import {C1} from './data-course1.js';import {C2} from './data-course2.js';
+export const UNITS=[['map','Finding your way','Bản đồ cơ thể'],['bio','Biology','Sinh học'],['sys','Body systems','Các hệ cơ quan'],['micro','Microbiology','Vi sinh'],['chart','Reading the chart','Đọc hồ sơ bệnh án'],['care','Safe nursing care','Chăm sóc an toàn'],['cna','Vital signs and CNA skills','Vital signs và kỹ năng CNA'],['pop','Public and global health','Public health và global health'],['assess','Health assessment and skills','Khám, đánh giá và kỹ năng'],['patho','Pathophysiology','Sinh lý bệnh'],['pharm','Pharmacology','Dược lý'],['pro','Professional nursing practice','Hành nghề điều dưỡng'],['comm','Community and equity','Cộng đồng và công bằng sức khỏe'],['adult','Adult health (med-surg)','Người lớn (med-surg)'],['family','Mothers, babies and children','Mẹ, bé và trẻ em'],['mind','Mental health','Sức khỏe tâm thần'],['evid','Research and quality','Nghiên cứu và chất lượng'],['nclex','NCLEX-RN','NCLEX-RN']];
 export const LESSONS=[
 L('directions','map','Directions on the body','Các hướng trên cơ thể','directions',[
  p('Everything starts from the anatomical position: standing, facing you, palms forward. Left and right always mean the patient\'s left and right, not yours.','Mọi thứ bắt đầu từ tư thế giải phẫu: đứng thẳng, nhìn về phía bạn, lòng bàn tay hướng ra trước. Trái và phải luôn là của NGƯỜI BỆNH, không phải của bạn.'),
@@ -187,6 +187,8 @@ L('nclexguide','nclex','What the NCLEX-RN looks like','NCLEX-RN trông như th�
  key('Study 45 minutes, rest 5 to 10. Read why the wrong answers are wrong.','Học 45 phút, nghỉ 5 đến 10 phút. Đọc cả lý do các đáp án sai.')],[],[
  ['What is the minimum number of questions?','Số câu tối thiểu là bao nhiêu?',['85|85','60|60','150|150','265|265'],0,'85 to 150 questions.','85 đến 150 câu.']]),
 ...MORE,
+// Lessons for the nursing school courses
+...[...C1,...C2].map(([id,unit,t,,raw])=>({id,unit,t:t.split('|'),img:'',body:[],...parse(raw),course:true})).map(l=>(l.q.forEach((q,i)=>q.key=`${l.id}-${i}`),l)),
 ];
 
 // NCLEX-style bank: cat, type (one|sata), stem EN/VI, options [EN,VI,correct], why EN/VI

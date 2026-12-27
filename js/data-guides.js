@@ -885,14 +885,17 @@ X
 // Which 3D model belongs to which list of layers (see micro.js).
 const M3={'Inside a cell':'cell', 'Four tissues': 'tissues', 'The layers you go': 'needle', 'Inside the epidermis': 'epidermis', 'Inside a long bone': 'bone', 'A muscle unwrapped': 'muscle', 'From the scalp': 'head', 'Three coats of the eye': 'eyecoats', 'The adrenal gland': 'adrenal', 'A spun tube': 'blood', 'The wall of the heart': 'heartwall', 'The three coats, inside': 'vessel', 'Inside a lymph node': 'node', 'The three lines': 'defense', 'From the chest wall': 'pleura', 'The wall oxygen': 'barrier', 'The gut wall': 'gut', 'The kidney, outside': 'kidney', 'Where your water': 'water', 'The wall of the uterus': 'uterus'};
 const pr=s=>{const a=s.split('|').map(x=>x.trim());return[a[0],a[1]??a[0]]};
-const parse=raw=>{const blocks=[],q=[],pathway=[];let cur=null,qq=null;const h=(e,v)=>blocks.push({k:'h',e,v});
+export const parse=raw=>{const blocks=[],q=[],pathway=[];let cur=null,qq=null;const h=(e,v)=>blocks.push({k:'h',e,v});
  for(const ln of raw.trim().split('\n')){const c=ln[0],r=ln.slice(2).trim();
-  if(qq&&(c==='+'||c==='-')){qq.o.push([r,c==='+']);continue}if(qq&&c==='!'){const ok=qq.o.findIndex(x=>x[1]);const w=pr(r);q.push([...qq.q,qq.o.map(x=>x[0]),ok,...w]);qq=null;continue}
+  if(qq&&(c==='+'||c==='-')){const[ch,wy]=r.split(' ;; ');qq.o.push([ch,c==='+',wy&&pr(wy)]);continue}if(qq&&c==='!'){const ok=qq.o.findIndex(x=>x[1]);const w=pr(r),Q=[...qq.q,qq.o.map(x=>x[0]),ok,...w];if(qq.o.some(x=>x[2]))Q.wy=qq.o.map(x=>x[2]);q.push(Q);qq=null;continue}
   if(c==='-'){if(cur.k==='case')cur.a.push(pr(r));else if(cur.k==='t2')cur.rows.push(r.split(' ;; ').map(pr));else if(cur.k==='layers'||cur.k==='path'){const a=r.split('|').map(x=>x.trim()),m=/^([br]):/.exec(a[0]);cur.a.push({t:m?m[1]:'',e:a[0].replace(/^[br]:/,''),v:a[1],ne:a[2],nv:a[3]})}else cur.a.push(pr(r).map(x=>x.replace(/^\d\. /,'')));continue}
   if(c==='>'){const[e,v]=pr(r);blocks.push({k:'key',e,v})}
   if(c==='S'){h('Study it in this order','Học theo thứ tự này');blocks.push(cur={k:'steps',a:[]})}
   if(c==='L'||c==='P'){const[e,v]=pr(r);h(e,v);blocks.push(cur={k:c==='L'?'layers':'path',e,v,a:[],m:c==='L'?M3[Object.keys(M3).find(x=>e.startsWith(x))]:null});if(c==='P')pathway.push(cur)}
   if(c==='T'){blocks.push(cur={k:'t2',head:r.split(' ;; ').map(pr),rows:[]})}
+  if(c==='#'){const[e,v]=pr(r);h(e,v)}
+  if(c==='='){const[e,v]=pr(r);blocks.push({k:'p',e,v})}
+  if(c==='B'){const[e,v]=pr(r);h(e,v);blocks.push(cur={k:'l',a:[]})}
   if(c==='I'){const i=r.indexOf(' '),[e,v]=pr(r.slice(i+1));blocks.push({k:'img',s:r.slice(0,i),e,v})}
   if(c==='M')blocks.push({k:'map',id:r});
   if(c==='C'){const[e,v]=pr(r);if(!blocks.some(b=>b.k==='case'))h('Use it at work','Dùng khi đi làm');blocks.push(cur={k:'case',e,v,a:[]})}
