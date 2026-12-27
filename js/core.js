@@ -1,5 +1,5 @@
 // Shared state, language, speech, spaced repetition, small helpers.
-import {BODY,REGIONS} from './data-body.js';import {PARTS,ABBR,LABS,STEMS} from './data-terms.js';import {NCLEX,LESSONS} from './data-lessons.js';import {CNAQ,PAT} from './data-vitals.js';import {GQ} from './data-guides.js';import {SHEETS,sheetQ} from './data-sheets.js';
+import {BODY,REGIONS} from './data-body.js';import {PARTS,ABBR,LABS,STEMS} from './data-terms.js';import {NCLEX,LESSONS} from './data-lessons.js';import {CNAQ,PAT} from './data-vitals.js';import {GQ} from './data-guides.js';import {SHEETS,sheetQ} from './data-sheets.js';import {ECG} from './data-ecg.js';import {EQ} from './data-ecg2.js';
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -57,7 +57,8 @@ for(const s of STEMS)idx.set(s.id,{type:'stem',o:s,en:s.s,vi:s.vi,say:s.ex,hint:
 const PATQ=PAT.map(([id,,e,v,a,we,wv])=>({id,e,v,opts:[{e:a.split('|')[0],v:a.split('|')[1],c:true}],we,wv}));
 for(const n of[...NCLEX,...CNAQ,...PATQ])idx.set(n.id,{type:'nclex',o:n,en:n.e,vi:n.v,say:n.e,hint:'',def:[n.opts.filter(o=>o.c).map(o=>o.e).join('; ')+'. '+n.we,n.opts.filter(o=>o.c).map(o=>o.v).join('; ')+'. '+n.wv]});
 // Guide and cheat-sheet questions, so a wrong answer returns in the daily review.
-for(const g of [...GQ,...LESSONS.filter(l=>l.course).flatMap(l=>l.q.map(q=>({id:q.key,q})))]){const[e,v,op,k,we,wv]=g.q,[a,b]=op[k].split('|');idx.set(g.id,{type:'gq',o:g.q,en:e,vi:v,say:e,hint:'',def:[a+'. '+we,(b??a)+'. '+wv]})}
+for(const e of ECG)idx.set('ecg_'+e.id,{type:'ecg',o:{},en:e.t[0],vi:e.t[1],say:e.t[0],hint:'',def:[e.see[0]+' '+e.do[0],e.see[1]+' '+e.do[1]]});
+for(const g of [...GQ,...EQ,...LESSONS.filter(l=>l.course).flatMap(l=>l.q.map(q=>({id:q.key,q})))]){const[e,v,op,k,we,wv]=g.q,[a,b]=op[k].split('|');idx.set(g.id,{type:'gq',o:g.q,en:e,vi:v,say:e,hint:'',def:[a+'. '+we,(b??a)+'. '+wv]})}
 for(const s of SHEETS)for(const q of sheetQ(s,0)){const a=q.opts.find(x=>x.ok);idx.set(q.key,{type:'sq',o:q,en:q.e,vi:q.v,say:q.e,hint:'',def:[a.e+'. '+q.why[0],a.v+'. '+q.why[1]]})}
 const QTYPE=new Set(['nclex','gq','sq']);export const isQ=c=>QTYPE.has(c.type);
 export const card=id=>idx.get(id),allCards=()=>idx;
