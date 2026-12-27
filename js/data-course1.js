@@ -35,7 +35,7 @@ C Mrs. Ortiz says "I'm fine" but holds her belly and answers in one word.|Bà Or
 ! An open question lets the patient tell the story, and the story often holds the clue.|Câu hỏi mở để người bệnh kể chuyện, và manh mối thường nằm trong câu chuyện.
 ? Which finding is objective?|Dữ kiện nào là khách quan?
 + Skin is cool and damp|Da lạnh và ẩm
-- "I feel weak"|"Tôi thấy yếu" ;; You cannot measure it from outside. It is the patient's report, so it is subjective.|Bạn không đo được từ bên ngoài. Đó là lời kể nên là chủ quan.
+- "I feel weak and a bit dizzy today"|"Hôm nay tôi thấy yếu và hơi chóng mặt" ;; You cannot measure it from outside. It is the patient's report, so it is subjective.|Bạn không đo được từ bên ngoài. Đó là lời kể nên là chủ quan.
 - Nausea|Buồn nôn ;; Only the patient can feel nausea. Vomiting would be objective.|Chỉ người bệnh cảm thấy buồn nôn. Nôn ra mới là khách quan.
 - Pain 7 out of 10|Đau 7 trên 10 ;; It has a number but it still comes from the patient, so it is subjective.|Có con số nhưng vẫn do người bệnh nói, nên là chủ quan.
 ! You can touch and see it, and another nurse would find the same.|Bạn sờ và thấy được, y tá khác khám cũng sẽ thấy giống vậy.
@@ -79,7 +79,7 @@ C You are the CNA giving a bath. One calf is larger, warmer and sore.|Bạn là 
 ! Listening before touching gives you the true bowel sounds.|Nghe trước khi chạm cho bạn tiếng ruột thật.
 ? You hear normal breath sounds on the right and nothing at the left base. What do you do first?|Bên phải nghe tiếng thở bình thường, đáy phổi trái không nghe gì. Làm gì trước?
 + Check breathing rate, effort and oxygen level, then report|Xem nhịp thở, độ gắng sức, oxy, rồi báo ngay
-- Write it down and check again tomorrow|Ghi lại và mai khám lại ;; Missing breath sounds can mean fluid or a collapsed lung. Waiting is unsafe.|Mất tiếng thở có thể là dịch hoặc xẹp phổi. Chờ là không an toàn.
+- Write it down now and listen again tomorrow at the same time|Ghi lại rồi ngày mai nghe lại vào đúng giờ này ;; Missing breath sounds can mean fluid or a collapsed lung. Waiting is unsafe.|Mất tiếng thở có thể là dịch hoặc xẹp phổi. Chờ là không an toàn.
 - Ask the patient to drink water|Cho người bệnh uống nước ;; It does not help the lung, and a patient short of breath can choke.|Không giúp gì cho phổi, người đang khó thở còn có thể sặc.
 - Listen through the gown to be sure|Nghe lại qua áo cho chắc ;; Cloth adds noise and hides soft sounds. Listen on bare skin.|Vải tạo tạp âm và che tiếng nhỏ. Phải nghe trên da.
 ! A new difference between two sides matters. First see how the patient is coping, then call.|Khác biệt mới giữa hai bên là quan trọng. Xem người bệnh chịu được không rồi gọi.
@@ -120,13 +120,13 @@ C While placing a catheter your sterile glove brushes the patient's thigh.|Đang
 ! Wet cloth pulls germs up from below. The whole field is no longer sterile.|Vải ướt hút vi trùng từ dưới lên. Cả vùng không còn vô khuẩn.
 ? Where does the urine bag hang?|Túi nước tiểu treo ở đâu?
 + Below the bladder, on the bed frame, off the floor|Thấp hơn bàng quang, ở khung giường, không chạm sàn
-- On the side rail|Trên thanh chắn giường ;; When the rail goes up, the bag may rise above the bladder and pull on the tube.|Khi nâng thanh chắn, túi có thể cao hơn bàng quang và kéo ống.
+- On the side rail, so it moves up and down with the rail|Trên thanh chắn giường, để lên xuống cùng thanh chắn ;; When the rail goes up, the bag may rise above the bladder and pull on the tube.|Khi nâng thanh chắn, túi có thể cao hơn bàng quang và kéo ống.
 - On the floor|Trên sàn ;; The floor is dirty and germs climb the tube.|Sàn bẩn, vi trùng leo theo ống.
 - On the patient's lap when moving|Trên đùi người bệnh khi di chuyển ;; Old urine can flow back into the bladder and cause infection.|Nước tiểu cũ chảy ngược vào bàng quang gây nhiễm trùng.
 ! Low and off the floor: urine flows one way, and germs stay out.|Thấp và không chạm sàn: nước tiểu chảy một chiều, vi trùng không vào.
 ? What should you do right after giving an injection?|Ngay sau khi tiêm xong phải làm gì?
 + Turn on the safety device and drop it in the sharps box|Bật khóa an toàn và bỏ vào hộp vật sắc nhọn
-- Put the cap back on with two hands|Đậy nắp lại bằng hai tay ;; This is how many needle sticks happen.|Nhiều ca kim đâm xảy ra đúng lúc này.
+- Put the cap back on with two hands, then throw it in the trash|Đậy nắp lại bằng hai tay rồi bỏ vào thùng rác ;; This is how many needle sticks happen.|Nhiều ca kim đâm xảy ra đúng lúc này.
 - Lay it on the table while you chart|Để trên bàn rồi ghi hồ sơ ;; Someone else can be hurt by it.|Người khác có thể bị đâm.
 - Bend the needle first|Bẻ cong kim trước ;; Bending puts your fingers close to the point.|Bẻ kim đưa ngón tay lại sát mũi kim.
 ! The needle is most dangerous in the seconds after use. Go straight to the box.|Kim nguy hiểm nhất trong vài giây sau khi dùng. Bỏ thẳng vào hộp.
@@ -158,7 +158,7 @@ C Mr. Reed has chest pain. His first troponin is normal, and the second, three h
 + The sodium pump stops, so sodium and water stay inside|Bơm natri ngừng nên natri và nước ở lại bên trong
 - The nucleus grows|Nhân to ra ;; In a dying cell the nucleus usually shrinks and breaks up.|Ở tế bào sắp chết, nhân thường co lại và vỡ ra.
 - It makes extra protein|Nó tạo thêm protein ;; Making protein needs energy, and there is none.|Tạo protein cần năng lượng, mà lúc này không còn.
-- Blood pushes into it|Máu tràn vào ;; Blood stays in vessels. The problem is less blood, not more.|Máu nằm trong mạch. Vấn đề là thiếu máu chứ không phải thừa.
+- Blood from the nearby vessels pushes into the cell|Máu từ mạch gần đó tràn vào trong tế bào ;; Blood stays in vessels. The problem is less blood, not more.|Máu nằm trong mạch. Vấn đề là thiếu máu chứ không phải thừa.
 ! No ATP, no pump. Sodium stays and water follows salt.|Không có ATP thì bơm ngừng. Natri ở lại và nước đi theo muối.
 ? The heart wall gets thicker after years of high blood pressure. This is...|Thành tim dày lên sau nhiều năm tăng huyết áp. Đây là...
 + Hypertrophy|Phì đại
@@ -196,20 +196,20 @@ C Mrs. Chen takes prednisone every day. Her incision is not red, but it is drain
 - Check vital signs and mental state, note the drainage, and call the provider. Never stop prednisone suddenly.|Đo vital signs, xem tỉnh táo, ghi dịch tiết, gọi bác sĩ. Không được ngưng prednisone đột ngột.
 ? Why does an inflamed area swell?|Vì sao vùng viêm sưng lên?
 + Vessel walls leak fluid and protein into the tissue|Thành mạch rò dịch và protein vào mô
-- Muscle cells multiply|Tế bào cơ sinh sôi ;; Growth takes weeks. Swelling starts in minutes.|Tăng trưởng mất nhiều tuần. Sưng bắt đầu trong vài phút.
+- Muscle cells multiply quickly to protect the area|Tế bào cơ sinh sôi nhanh để bảo vệ vùng đó ;; Growth takes weeks. Swelling starts in minutes.|Tăng trưởng mất nhiều tuần. Sưng bắt đầu trong vài phút.
 - The lymph system makes extra fluid|Hệ bạch huyết tạo thêm dịch ;; Lymph vessels drain fluid away. They do not make it.|Mạch bạch huyết dẫn dịch đi chứ không tạo ra dịch.
 - Platelets fill the space|Tiểu cầu lấp đầy khoảng trống ;; They make a small plug at the cut, not general swelling.|Chúng chỉ tạo nút nhỏ ở vết cắt, không gây sưng cả vùng.
 ! Leaky vessels let helpers out to the wound. Extra fluid comes with them.|Mạch rò để đội cứu hộ ra ngoài tới vết thương. Dịch thừa đi theo.
 ? A wound bed is pink-red, moist and bumpy. What is it?|Nền vết thương hồng đỏ, ẩm và sần. Đó là gì?
 + Granulation tissue: healing is going well|Mô hạt: đang lành tốt
-- Infection|Nhiễm trùng ;; Infection usually brings pus, bad smell, more pain and spreading redness.|Nhiễm trùng thường có mủ, mùi hôi, đau tăng và đỏ lan rộng.
+- Infection: it needs an antibiotic today|Nhiễm trùng: cần kháng sinh ngay hôm nay ;; Infection usually brings pus, bad smell, more pain and spreading redness.|Nhiễm trùng thường có mủ, mùi hôi, đau tăng và đỏ lan rộng.
 - Dead tissue|Mô chết ;; Dead tissue is yellow, tan or black, not pink.|Mô chết màu vàng, nâu nhạt hoặc đen, không hồng.
 - A new pressure injury|Loét tì đè mới ;; It is the floor of a healing wound. Protect it from drying and rubbing.|Đây là nền của vết thương đang lành. Hãy giữ ẩm và tránh cọ xát.
 ! The bumps are tiny new vessels. They bleed easily, so clean gently.|Các nốt sần là mạch máu mới li ti. Chúng dễ chảy máu nên lau nhẹ tay.
 ? Which meal best helps a pressure injury heal?|Bữa nào giúp loét tì đè lành tốt nhất?
 + Eggs, orange slices and yogurt|Trứng, cam và sữa chua
 - Toast with jam and tea|Bánh mì mứt và trà ;; Mostly sugar and starch, almost no protein.|Chủ yếu là đường và tinh bột, gần như không có protein.
-- Clear broth and gelatin|Nước dùng trong và thạch ;; Good for one day after surgery, but too little protein and energy.|Hợp cho một ngày sau mổ, nhưng quá ít protein và năng lượng.
+- Clear broth, gelatin and apple juice|Nước dùng trong, thạch và nước táo ;; Good for one day after surgery, but too little protein and energy.|Hợp cho một ngày sau mổ, nhưng quá ít protein và năng lượng.
 - Salad with water|Salad với nước lọc ;; Healthy, but it lacks protein, the building block of new tissue.|Tốt cho sức khỏe nhưng thiếu protein, vật liệu xây mô mới.
 ! Protein builds tissue and vitamin C builds collagen.|Protein xây mô, vitamin C giúp tạo collagen.
 `],
@@ -235,12 +235,12 @@ C Mr. Diaz, 81, has a catheter. Today he is confused, breathes 26 times a minute
 ? Which is an EARLY sign of shock?|Dấu hiệu nào là SỚM của sốc?
 + Restlessness and a pulse of 118|Bồn chồn và mạch 118
 - Blood pressure 70/40|Huyết áp 70/40 ;; This is late. The body has already run out of ways to cope.|Đây là muộn. Cơ thể đã hết cách bù trừ.
-- No urine for 8 hours|Không có nước tiểu 8 giờ ;; Urine drops early, but none for 8 hours means kidneys are already hurt.|Nước tiểu giảm sớm, nhưng 8 giờ không có là thận đã tổn thương.
+- No urine at all for 8 hours|Không có chút nước tiểu nào trong 8 giờ ;; Urine drops early, but none for 8 hours means kidneys are already hurt.|Nước tiểu giảm sớm, nhưng 8 giờ không có là thận đã tổn thương.
 - Coma|Hôn mê ;; Coma is a very late sign. Restlessness comes long before it.|Hôn mê là dấu hiệu rất muộn. Bồn chồn đến trước đó rất lâu.
 ! The body first speeds up the heart and squeezes vessels to protect pressure. The brain feels low oxygen as restlessness.|Lúc đầu cơ thể tăng nhịp tim và co mạch để giữ huyết áp. Não thiếu oxy thể hiện bằng bồn chồn.
 ? Hives, wheezing and BP 78/40 five minutes after an antibiotic starts. First action?|Nổi mề đay, khò khè, BP 78/40 năm phút sau khi truyền kháng sinh. Việc đầu tiên?
 + Stop the antibiotic, give epinephrine IM as ordered by protocol, call for help|Ngưng kháng sinh, tiêm bắp epinephrine theo quy trình, gọi hỗ trợ
-- Give diphenhydramine and watch|Cho diphenhydramine rồi theo dõi ;; It helps itching only. It does not open the airway or raise pressure.|Chỉ giúp đỡ ngứa. Không mở đường thở hay nâng huyết áp.
+- Give diphenhydramine by mouth, keep the antibiotic running, watch for 30 minutes|Cho uống diphenhydramine, vẫn truyền kháng sinh, theo dõi 30 phút ;; It helps itching only. It does not open the airway or raise pressure.|Chỉ giúp đỡ ngứa. Không mở đường thở hay nâng huyết áp.
 - Slow the antibiotic|Giảm tốc độ kháng sinh ;; Any more of the trigger is dangerous. Stop it completely.|Thêm chút chất gây phản ứng nào cũng nguy hiểm. Phải ngưng hẳn.
 - Put the head of the bed straight up|Dựng thẳng đầu giường ;; With low pressure, sitting up can empty the heart. Lie flat with legs raised unless breathing is worse.|Huyết áp thấp mà ngồi dậy có thể làm tim rỗng. Nằm phẳng, nâng chân, trừ khi khó thở hơn.
 ! This is anaphylaxis. Epinephrine squeezes vessels and opens airways. Delay is what kills.|Đây là phản vệ. Epinephrine co mạch và mở đường thở. Chậm trễ mới là điều gây chết.
@@ -248,7 +248,7 @@ C Mr. Diaz, 81, has a catheter. Today he is confused, breathes 26 times a minute
 + Cardiogenic shock with crackles in both lungs|Sốc tim, phổi có ran hai bên
 - Bleeding after a fall|Chảy máu sau té ngã ;; The tank is empty. Fluid and blood are the treatment.|Bình đã cạn. Dịch và máu chính là điều trị.
 - Vomiting for three days|Nôn ba ngày ;; This patient lost fluid and needs it back.|Người này mất dịch và cần được bù lại.
-- Septic shock from pneumonia|Sốc nhiễm trùng do viêm phổi ;; Vessels are wide, so early fluid is part of treatment, with frequent checks.|Mạch giãn rộng nên bù dịch sớm là một phần điều trị, kèm theo dõi thường xuyên.
+- Septic shock from pneumonia with a warm face|Sốc nhiễm trùng do viêm phổi, mặt còn ấm ;; Vessels are wide, so early fluid is part of treatment, with frequent checks.|Mạch giãn rộng nên bù dịch sớm là một phần điều trị, kèm theo dõi thường xuyên.
 ! The pump is failing. Extra fluid backs up into the lungs.|Cái bơm đang yếu. Dịch thừa dồn ngược lên phổi.
 `],
 ['adme','pharm','What the body does to a drug|Cơ thể làm gì với thuốc','liver',`
@@ -288,7 +288,7 @@ C Mrs. Park, 84, has weak kidneys. She gets the usual dose of digoxin. After a w
 ! The trough shows the lowest level, so you know whether the drug has been cleared enough.|Trough cho biết mức thấp nhất, từ đó biết thuốc đã thải đủ chưa.
 ? Why can low albumin make a drug stronger?|Vì sao albumin thấp có thể làm thuốc mạnh hơn?
 + More drug is free in the blood, and only free drug works|Nhiều thuốc ở dạng tự do hơn, mà chỉ thuốc tự do mới có tác dụng
-- The kidneys clear it faster|Thận thải nhanh hơn ;; Faster clearing would make it weaker.|Thải nhanh hơn thì thuốc yếu đi.
+- The kidneys clear the drug faster, so it reaches more cells|Thận thải thuốc nhanh hơn nên thuốc tới nhiều tế bào hơn ;; Faster clearing would make it weaker.|Thải nhanh hơn thì thuốc yếu đi.
 - The stomach absorbs more|Dạ dày hấp thu nhiều hơn ;; Albumin is in the blood. It does not change absorption.|Albumin ở trong máu, không làm đổi hấp thu.
 - Albumin is a stimulant|Albumin là chất kích thích ;; It is a carrier protein, not a drug.|Nó là protein vận chuyển, không phải thuốc.
 ! Albumin is the bus. With fewer seats, more drug walks around free.|Albumin là xe buýt. Ít ghế thì nhiều thuốc đi tự do hơn.
@@ -316,7 +316,7 @@ C After morphine, Ms. Hill is hard to wake and breathes 7 times a minute.|Sau kh
 - Stimulate her, support breathing and give oxygen, naloxone as ordered, call for help. Stay: naloxone can wear off before morphine does.|Kích thích cho tỉnh, hỗ trợ thở và cho oxy, naloxone theo y lệnh, gọi hỗ trợ. Ở lại: naloxone có thể hết tác dụng trước morphine.
 ? What is an antagonist?|Antagonist là gì?
 + A drug that sits in the receptor and blocks it|Thuốc nằm vào thụ thể và chặn nó
-- A drug that turns the receptor on|Thuốc bật thụ thể lên ;; That is an agonist.|Đó là agonist.
+- A drug that fits the receptor and turns it on|Thuốc khớp với thụ thể và bật nó lên ;; That is an agonist.|Đó là agonist.
 - A drug that kills bacteria|Thuốc diệt vi khuẩn ;; That is an antibiotic. "Anti" in the name confuses many people.|Đó là kháng sinh. Chữ "anti" làm nhiều người nhầm.
 - A drug the liver cannot break down|Thuốc gan không phá được ;; That describes metabolism, not action at a receptor.|Đó là nói về chuyển hóa, không phải tác dụng ở thụ thể.
 ! Naloxone is the classic example: it takes the seat of morphine.|Naloxone là ví dụ kinh điển: nó giành chỗ của morphine.
@@ -402,7 +402,7 @@ C You gave pain medicine at 9:00. It is 10:00.|Bạn cho thuốc giảm đau lú
 ! You need facts to act, and this takes one minute at the bedside. Then call.|Cần dữ kiện để hành động, và chỉ mất một phút tại giường. Rồi gọi ngay.
 ? Which is a nursing diagnosis?|Đâu là chẩn đoán điều dưỡng?
 + Trouble swallowing safely after a stroke|Nuốt không an toàn sau đột quỵ
-- Ischemic stroke|Đột quỵ thiếu máu ;; This is the medical diagnosis.|Đây là chẩn đoán y khoa.
+- Ischemic stroke on the left side of the brain|Đột quỵ thiếu máu ở bán cầu não trái ;; This is the medical diagnosis.|Đây là chẩn đoán y khoa.
 - CT scan of the head|Chụp CT đầu ;; This is a test.|Đây là một xét nghiệm.
 - Aspirin 81 mg daily|Aspirin 81 mg mỗi ngày ;; This is an order.|Đây là y lệnh.
 ! It names the person's problem, and nurses can act on it: position, thickened liquid, swallow check.|Nó nêu vấn đề của người bệnh, và y tá làm được: tư thế, chất lỏng đặc, kiểm tra nuốt.
@@ -436,13 +436,13 @@ C Mr. Lee is clear-minded and refuses his blood pressure pill.|Ông Lee tỉnh t
 - Ask why, explain the risk in plain words, offer again later, tell the provider, and chart his words.|Hỏi lý do, giải thích nguy cơ bằng lời dễ hiểu, lát sau mời lại, báo bác sĩ, ghi đúng lời ông.
 ? The patient signed consent but says "I'm not sure what they will do to me." What do you do?|Người bệnh đã ký nhưng nói "tôi không rõ họ sẽ làm gì tôi". Làm gì?
 + Stop and ask the surgeon to come and explain|Dừng lại và mời bác sĩ phẫu thuật đến giải thích
-- Explain the surgery yourself|Tự giải thích ca mổ ;; Explaining risks and choices is the job of the person who does the procedure.|Giải thích nguy cơ và lựa chọn là việc của người làm thủ thuật.
+- Explain the surgery yourself, step by step|Tự mình giải thích ca mổ, từng bước một ;; Explaining risks and choices is the job of the person who does the procedure.|Giải thích nguy cơ và lựa chọn là việc của người làm thủ thuật.
 - Go on, the form is signed|Làm tiếp vì đã ký ;; A signature without understanding is not consent.|Chữ ký mà không hiểu thì không phải đồng ý.
 - Ask the family to decide|Hỏi người nhà quyết định ;; The patient can still decide. Family steps in only when the patient cannot.|Người bệnh vẫn quyết định được. Người nhà chỉ thay khi họ không thể.
 ! Consent is understanding, not paper. The nurse protects it by stopping.|Đồng ý là hiểu, không phải tờ giấy. Y tá bảo vệ điều đó bằng cách dừng lại.
 ? You see finger-shaped bruises on a resident's arms. What is required?|Bạn thấy vết bầm hình ngón tay trên tay cư dân. Phải làm gì?
 + Keep them safe and report your suspicion right away|Giữ họ an toàn và báo ngay điều bạn nghi ngờ
-- Wait until you have proof|Đợi có bằng chứng ;; The law asks for suspicion. Finding proof is the job of the investigator.|Luật chỉ cần nghi ngờ. Tìm bằng chứng là việc của người điều tra.
+- Wait a few days until you have clear proof|Đợi vài ngày cho tới khi có bằng chứng rõ ;; The law asks for suspicion. Finding proof is the job of the investigator.|Luật chỉ cần nghi ngờ. Tìm bằng chứng là việc của người điều tra.
 - Ask the family to explain, then decide|Hỏi người nhà rồi mới quyết ;; They may be involved, and it can warn them.|Họ có thể liên quan, và làm vậy là báo động cho họ.
 - Tell a coworker and move on|Kể đồng nghiệp rồi thôi ;; The duty is yours. Telling a friend at work is not a report.|Trách nhiệm là của bạn. Kể với đồng nghiệp không phải là báo cáo.
 ! Nurses and CNAs are mandatory reporters. Chart what you saw, not what you guess.|Y tá và CNA là người bắt buộc phải báo. Ghi điều bạn thấy, không ghi điều bạn đoán.
@@ -488,7 +488,7 @@ C Ms. Grant takes insulin every other day "to make it last".|Cô Grant tiêm ins
 ? Why do hospitals care so much about readmission within 30 days?|Vì sao bệnh viện rất để ý việc nhập viện lại trong 30 ngày?
 + It can mean discharge was not safe, and Medicare may pay less|Có thể là xuất viện chưa an toàn, và Medicare có thể trả ít hơn
 - Beds are always empty|Giường lúc nào cũng trống ;; Usually the opposite: beds are full.|Thường ngược lại: giường đầy.
-- Patients are not allowed to return|Người bệnh không được quay lại ;; Anyone who needs care may return.|Ai cần chăm sóc đều được quay lại.
+- Patients are not allowed to come back to the same hospital twice|Người bệnh không được quay lại cùng một bệnh viện lần thứ hai ;; Anyone who needs care may return.|Ai cần chăm sóc đều được quay lại.
 - Nurses are paid per patient|Y tá được trả theo số người bệnh ;; Nurses are paid by the hour or salary.|Y tá được trả theo giờ hoặc lương.
 ! Good teaching, a correct medicine list and an early follow-up visit prevent many returns.|Dạy kỹ, danh sách thuốc đúng và tái khám sớm giúp tránh nhiều lần quay lại.
 `],
@@ -518,7 +518,7 @@ C A surgeon is in a hurry. You notice the consent says left knee, but the mark i
 ? Your concern was brushed aside once. What next?|Bạn nêu lo ngại một lần nhưng bị gạt đi. Làm gì tiếp?
 + Say it again more firmly, then go to the charge nurse|Nói lại rõ hơn, rồi báo charge nurse
 - Drop it, they know better|Bỏ qua, họ biết rõ hơn ;; Rank does not prevent mistakes. You may be the only one who saw it.|Cấp bậc không ngăn được sai sót. Có thể chỉ mình bạn thấy.
-- Write about it after the shift|Hết ca rồi viết lại ;; By then the harm may be done.|Lúc đó có thể đã gây hại rồi.
+- Finish the shift, then write about it in the chart|Làm hết ca rồi viết chuyện đó vào hồ sơ ;; By then the harm may be done.|Lúc đó có thể đã gây hại rồi.
 - Complain to another patient|Than với người bệnh khác ;; This breaks privacy and helps nobody.|Vi phạm riêng tư và không giúp ai.
 ! The two-challenge rule: say it at least twice, then use the chain of command.|Quy tắc nói hai lần: nêu ít nhất hai lần, rồi báo theo cấp.
 ? Which task fits a CNA?|Việc nào phù hợp giao cho CNA?

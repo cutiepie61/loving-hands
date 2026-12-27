@@ -228,7 +228,7 @@ export const STEMS = `
 -prazole|proton pump inhibitor|ức chế bơm proton|give before a meal|uống trước bữa ăn|omeprazole
 -gliptin|DPP-4 inhibitor (diabetes)|ức chế DPP-4 (tiểu đường)|glucose, abdominal pain|đường huyết, đau bụng|linagliptin
 -cillin|penicillin antibiotic|kháng sinh penicillin|ask about allergy first|hỏi dị ứng trước|amoxicillin
--mycin|antibiotic (several classes)|kháng sinh (nhiều nhóm)|look up the class: some affect hearing and kidneys|tra nhóm: một số hại tai và thận|gentamicin is spelled -micin
+-mycin|antibiotic (several classes)|kháng sinh (nhiều nhóm)|look up the class: some affect hearing and kidneys|tra nhóm: một số hại tai và thận|erythromycin
 -terol|bronchodilator|giãn phế quản|fast heartbeat, shakiness|tim nhanh, run tay|albuterol
 -sone, -solone|corticosteroid|corticoid|raises sugar, infection risk; never stop suddenly|tăng đường, dễ nhiễm trùng; không ngưng đột ngột|prednisone
 -pam, -lam|benzodiazepine|an thần benzodiazepine|falls, sedation, slow breathing|té ngã, buồn ngủ, thở chậm|lorazepam

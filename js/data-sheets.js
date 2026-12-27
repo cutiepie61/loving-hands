@@ -60,7 +60,7 @@ e vanco-
 d Trimethoprim-sulfamethoxazole
 h Block folate, which bacteria need|Chặn folate mà vi khuẩn cần
 u Urine infection, some skin infections, Pneumocystis|Nhiễm tiết niệu, một số nhiễm da, Pneumocystis
-w Severe rash with blisters (SJS), high potassium, crystals in urine, sunburn|Phát ban nặng phồng rộp (SJS), kali cao, sỏi trong nước tiểu, cháy nắng
+w Severe rash with blisters (SJS), high potassium, crystals in urine, sunburn|Phát ban nặng phồng rộp (SJS), kali cao, tinh thể trong nước tiểu, cháy nắng
 n Ask about sulfa allergy. Drink plenty of water. Raises warfarin effect|Hỏi dị ứng sulfa. Uống nhiều nước. Làm tăng tác dụng warfarin
 e sulfa-
 # Nitroimidazoles|Nhóm nitroimidazole
@@ -375,7 +375,7 @@ T Mineral|Chất ;; Usual range|Bình thường ;; Too low|Thấp ;; Too high|Ca
 T Group|Nhóm ;; Examples|Ví dụ ;; The cell|Tế bào ;; Used for|Dùng khi ;; Watch|Theo dõi
 - Isotonic|Đẳng trương ;; 0.9% saline, lactated Ringer|NaCl 0,9%, Ringer lactate ;; Stays the same|Giữ nguyên ;; Blood loss, dehydration, sepsis|Mất máu, mất nước, sepsis ;; Fluid overload in heart failure|Quá tải dịch ở người suy tim
 - Hypotonic|Nhược trương ;; 0.45% saline|NaCl 0,45% ;; Swells|Phồng lên ;; Cells are dry, high sodium|Tế bào khô, natri cao ;; Never with high brain pressure|Không dùng khi tăng áp lực nội sọ
-- Hypertonic|Ưu trương ;; 3% saline, D10W|NaCl 3%, D10W ;; Shrinks|Co lại ;; Severe low sodium, brain swelling|Natri rất thấp, phù não ;; ICU, slow, sodium checks|Ở ICU, truyền chậm, đo natri
+- Hypertonic|Ưu trương ;; 3% saline|NaCl 3% ;; Shrinks|Co lại ;; Severe low sodium, brain swelling|Natri rất thấp, phù não ;; ICU, slow, sodium checks|Ở ICU, truyền chậm, đo natri
 > D5W is isotonic in the bag but acts hypotonic in the body, because the sugar is used up.|D5W đẳng trương trong túi nhưng vào người thành nhược trương vì đường bị dùng hết.
 `],
 ['abg','Acid and base|Axit và bazơ','table','fluid',`

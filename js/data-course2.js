@@ -32,13 +32,13 @@ C On a home visit Mr. Bui has nine pill bottles, two with the same medicine unde
 ? What should come first when planning a health program for a neighborhood?|Lập chương trình sức khỏe cho một khu dân cư, việc gì trước?
 + Ask the people who live there what matters to them|Hỏi người sống ở đó điều gì quan trọng với họ
 - Print brochures|In tờ rơi ;; Paper before listening often misses the real need and language.|In giấy trước khi lắng nghe thường sai nhu cầu và sai ngôn ngữ.
-- Copy a program from another city|Sao chép chương trình thành phố khác ;; It may help later, but needs may be different here.|Có thể tham khảo sau, nhưng nhu cầu ở đây có thể khác.
+- Copy a program that worked well in another city|Sao chép chương trình đã thành công ở thành phố khác ;; It may help later, but needs may be different here.|Có thể tham khảo sau, nhưng nhu cầu ở đây có thể khác.
 - Choose the topic you know best|Chọn đề tài bạn giỏi nhất ;; The program is for them, not for you.|Chương trình là cho họ, không phải cho bạn.
 ! Assessment first. People also use a program more when they helped to shape it.|Đánh giá trước. Người ta cũng dùng chương trình nhiều hơn khi được góp ý.
 ? You arrive for a home visit and hear shouting and breaking glass. What do you do?|Bạn tới thăm nhà và nghe la hét, tiếng kính vỡ. Làm gì?
 + Leave, get to a safe place, then call for help|Rời đi, tới chỗ an toàn, rồi gọi hỗ trợ
 - Knock louder|Gõ cửa mạnh hơn ;; You would walk into danger.|Bạn sẽ đi vào chỗ nguy hiểm.
-- Go in to protect the patient|Vào để bảo vệ người bệnh ;; An injured nurse cannot help. Police can.|Y tá bị thương thì không giúp được ai. Cảnh sát thì được.
+- Go in quickly to protect the patient yourself|Vào thật nhanh để tự mình bảo vệ người bệnh ;; An injured nurse cannot help. Police can.|Y tá bị thương thì không giúp được ai. Cảnh sát thì được.
 - Wait at the door|Đứng chờ ở cửa ;; You are still in the danger zone.|Bạn vẫn ở trong vùng nguy hiểm.
 ! Your safety first, then call 911 or your office. The patient gets help faster this way.|An toàn của bạn trước, rồi gọi 911 hoặc văn phòng. Người bệnh cũng được giúp nhanh hơn.
 `],
@@ -60,7 +60,7 @@ C Two patients have the same broken wrist. One gets pain medicine in 15 minutes.
 - Call the phone interpreter now, ask the pain score, treat it, and tell the charge nurse about the delay.|Gọi thông dịch qua điện thoại ngay, hỏi điểm đau, xử lý, và báo charge nurse về sự chậm trễ.
 ? Which action shows equity?|Việc nào thể hiện công bằng (equity)?
 + Giving large-print instructions to a patient with poor sight|Đưa hướng dẫn chữ to cho người mắt kém
-- Giving every patient the same English handout|Đưa mọi người cùng một tờ tiếng Anh ;; This is equality. It does not help those who cannot read it.|Đó là bình đẳng. Người không đọc được thì vô ích.
+- Giving every patient exactly the same handout, in English|Đưa mọi người đúng một tờ giống nhau, bằng tiếng Anh ;; This is equality. It does not help those who cannot read it.|Đó là bình đẳng. Người không đọc được thì vô ích.
 - Treating people in order of arrival only|Chỉ khám theo thứ tự đến ;; Need matters more than order. The sickest go first.|Nhu cầu quan trọng hơn thứ tự. Ai nặng hơn đi trước.
 - Avoiding questions about culture|Tránh hỏi về văn hóa ;; Silence leads to guessing. A respectful question is better.|Im lặng dẫn tới đoán mò. Hỏi một cách tôn trọng thì tốt hơn.
 ! Different help so that both can reach the same result.|Giúp khác nhau để cả hai đạt cùng kết quả.
@@ -72,7 +72,7 @@ C Two patients have the same broken wrist. One gets pain medicine in 15 minutes.
 ! The patient is the expert on their own life.|Người bệnh là chuyên gia về cuộc đời của họ.
 ? A patient declines a pork-based medicine for faith reasons. What do you do?|Người bệnh từ chối thuốc có nguồn gốc từ heo vì tín ngưỡng. Làm gì?
 + Respect it, tell the provider and ask the pharmacist about another choice|Tôn trọng, báo bác sĩ và hỏi dược sĩ thuốc thay thế
-- Give it without saying what it is made of|Cho uống và không nói thành phần ;; This is deception and breaks trust and consent.|Đây là lừa dối, mất lòng tin và sai quy tắc đồng ý.
+- Give it anyway without telling them what it is made of, since it is ordered|Vẫn cho dùng mà không nói thành phần, vì đã có y lệnh ;; This is deception and breaks trust and consent.|Đây là lừa dối, mất lòng tin và sai quy tắc đồng ý.
 - Chart "noncompliant" and move on|Ghi "không tuân thủ" rồi thôi ;; This label blames the patient and solves nothing.|Nhãn này đổ lỗi cho người bệnh và không giải quyết gì.
 - Tell them medicine is above religion|Nói thuốc quan trọng hơn tôn giáo ;; This is disrespectful. The choice belongs to the patient.|Như vậy là thiếu tôn trọng. Quyền chọn là của họ.
 ! Often another product exists. Some patients also wish to ask their faith leader.|Thường có thuốc khác. Một số người cũng muốn hỏi người hướng dẫn tôn giáo của họ.
@@ -100,17 +100,17 @@ C Mrs. Kim goes home with heart failure. She nods at everything and says "yes, y
 + "Tell me how you will take this pill at home."|"Bạn nói xem ở nhà sẽ uống viên này thế nào."
 - "Do you understand?"|"Bạn hiểu không?" ;; Almost everybody says yes, even when they do not.|Gần như ai cũng nói có, dù chưa hiểu.
 - "Any questions?"|"Có câu hỏi gì không?" ;; Good to ask, but people often do not know what they missed.|Nên hỏi, nhưng người ta thường không biết mình bỏ sót gì.
-- "Please read this paper."|"Đọc tờ này nhé." ;; You do not know whether they can read it or see it well.|Bạn không biết họ có đọc được hay nhìn rõ không.
+- "Please read this paper when you get home, okay?"|"Về nhà bạn đọc tờ này nhé, được không?" ;; You do not know whether they can read it or see it well.|Bạn không biết họ có đọc được hay nhìn rõ không.
 ! They explain, you listen for the gap. It tests your teaching, not the patient.|Họ giải thích, bạn nghe xem hở chỗ nào. Đây là kiểm tra cách bạn dạy, không phải kiểm tra họ.
 ? What is the difference between palliative care and hospice?|Palliative care khác hospice thế nào?
 + Palliative care can start at any stage, next to curing treatment|Palliative care bắt đầu được ở mọi giai đoạn, cùng lúc với điều trị khỏi bệnh
 - They are the same|Hai cái là một ;; Both focus on comfort, but hospice is for the last months of life.|Cả hai đều chú trọng thoải mái, nhưng hospice dành cho những tháng cuối.
 - Palliative care is only for cancer|Palliative care chỉ cho ung thư ;; It also helps heart failure, COPD, dementia and more.|Còn giúp suy tim, COPD, sa sút trí tuệ và nhiều bệnh khác.
-- Hospice means no medicine|Hospice là không dùng thuốc ;; Medicines for pain, breathing and nausea are central in hospice.|Thuốc giảm đau, dễ thở, chống nôn là phần chính của hospice.
+- Hospice means all medicine is stopped, even medicine for pain|Hospice là ngừng hết thuốc, kể cả thuốc giảm đau ;; Medicines for pain, breathing and nausea are central in hospice.|Thuốc giảm đau, dễ thở, chống nôn là phần chính của hospice.
 ! Hospice is one kind of palliative care, for the end of life.|Hospice là một dạng palliative care dành cho cuối đời.
 ? Before surgery a patient took lisinopril. The discharge list does not mention it. What do you do?|Trước mổ người bệnh uống lisinopril. Danh sách xuất viện không nhắc tới. Làm gì?
 + Ask the provider: stopped on purpose or forgotten?|Hỏi bác sĩ: cố ý ngưng hay bị quên?
-- Tell the patient to start it again|Bảo người bệnh uống lại ;; It may have been stopped for low pressure or kidney trouble.|Có thể đã ngưng vì huyết áp thấp hoặc thận.
+- Tell the patient to start it again tomorrow morning|Bảo người bệnh sáng mai tự uống lại ;; It may have been stopped for low pressure or kidney trouble.|Có thể đã ngưng vì huyết áp thấp hoặc thận.
 - Say nothing|Không nói gì ;; The patient will guess, and either choice may harm.|Người bệnh sẽ tự đoán, đoán kiểu nào cũng có thể hại.
 - Tell the patient to throw it away|Bảo vứt thuốc đi ;; You do not know yet that it was stopped.|Bạn chưa biết thuốc có thật sự bị ngưng không.
 ! This is medicine reconciliation. Every difference needs a reason.|Đây là medication reconciliation. Mỗi khác biệt phải có lý do.
@@ -143,7 +143,7 @@ C Day 5 after belly surgery. The patient coughs, says "something popped", and yo
 ? Who do you see first after surgery?|Sau mổ, bạn gặp ai trước?
 + Snoring loudly, hard to wake, breathes 8 times a minute|Ngáy to, khó đánh thức, thở 8 lần một phút
 - Pain 7 out of 10|Đau 7 trên 10 ;; Important, but this patient is awake and breathing. Second.|Quan trọng, nhưng người này tỉnh và đang thở tốt. Gặp thứ hai.
-- A coin-sized spot of blood on the dressing|Vết máu bằng đồng xu trên băng ;; Small and expected. Draw a line around it and look again.|Nhỏ và thường gặp. Vẽ viền quanh rồi xem lại.
+- A coin-sized spot of dry blood on the hip dressing|Vết máu khô bằng đồng xu trên băng ở hông ;; Small and expected. Draw a line around it and look again.|Nhỏ và thường gặp. Vẽ viền quanh rồi xem lại.
 - Asking for ice chips|Xin đá bào ;; This can wait until you know they swallow safely.|Có thể chờ đến khi biết họ nuốt an toàn.
 ! Airway and breathing come first. Too much opioid or a blocked airway can stop breathing.|Đường thở và hô hấp trước tiên. Quá nhiều opioid hoặc tắc đường thở có thể làm ngừng thở.
 ? Why use the incentive spirometer?|Vì sao dùng incentive spirometer?
@@ -154,7 +154,7 @@ C Day 5 after belly surgery. The patient coughs, says "something popped", and yo
 ! Air opens sacs that closed during anesthesia. About 10 breaths each hour while awake.|Không khí mở lại các phế nang đã xẹp khi gây mê. Khoảng 10 hơi mỗi giờ lúc thức.
 ? A patient had coffee with milk 3 hours before surgery. What do you do?|Người bệnh uống cà phê sữa 3 giờ trước mổ. Làm gì?
 + Tell the anesthesia team before anything else|Báo ê-kíp gây mê trước tiên
-- Nothing, coffee is a clear liquid|Không sao, cà phê là nước trong ;; Black coffee is. With milk it counts as food, about 6 hours.|Cà phê đen thì đúng. Có sữa thì tính như thức ăn, khoảng 6 giờ.
+- Nothing, because coffee counts as a clear liquid|Không cần làm gì, vì cà phê tính là nước trong ;; Black coffee is. With milk it counts as food, about 6 hours.|Cà phê đen thì đúng. Có sữa thì tính như thức ăn, khoảng 6 giờ.
 - Make the patient vomit|Làm người bệnh nôn ra ;; Dangerous. Vomit can enter the lungs.|Nguy hiểm. Chất nôn có thể vào phổi.
 - Send the patient home yourself|Tự cho về nhà ;; The anesthesia and surgery team decides to wait or change the time.|Ê-kíp gây mê và phẫu thuật quyết định chờ hay đổi giờ.
 ! Food in the stomach can come up during anesthesia and enter the lungs.|Thức ăn trong dạ dày có thể trào lên khi gây mê và vào phổi.
@@ -181,13 +181,13 @@ C Mr. Adams with heart failure sleeps in a chair now and his shoes feel tight.|�
 ? Which is the best daily check for heart failure at home?|Theo dõi nào tốt nhất mỗi ngày cho suy tim tại nhà?
 + Weight every morning after passing urine|Cân mỗi sáng sau khi đi tiểu
 - Temperature|Nhiệt độ ;; It finds infection, not extra fluid.|Để tìm nhiễm trùng, không phải dịch thừa.
-- Blood sugar|Đường huyết ;; Useful in diabetes. It says nothing about fluid.|Có ích với tiểu đường, không cho biết về dịch.
+- Blood sugar before every meal and at bedtime|Đường huyết trước mỗi bữa ăn và trước khi ngủ ;; Useful in diabetes. It says nothing about fluid.|Có ích với tiểu đường, không cho biết về dịch.
 - Counting steps|Đếm bước chân ;; Good for fitness, but it changes late.|Tốt cho sức khỏe nhưng thay đổi muộn.
 ! Water has weight. The scale shows extra fluid days before the ankles do. One liter is about 1 kg.|Nước có trọng lượng. Cân cho thấy dịch thừa trước khi chân phù vài ngày. Một lít nặng khoảng 1 kg.
 ? A patient with cirrhosis is suddenly confused with shaky hands. Which cause is likely?|Người xơ gan đột nhiên lú lẫn, tay run vẫy. Nguyên nhân có thể là gì?
 + Ammonia the liver could not clear|Amoniac mà gan không lọc được
 - Too much vitamin C|Thừa vitamin C ;; It does not cause this picture.|Không gây ra tình trạng này.
-- Normal aging|Tuổi già bình thường ;; Sudden confusion is never normal aging.|Lú lẫn đột ngột không bao giờ là do tuổi già.
+- Normal aging, common after 60|Tuổi già bình thường, hay gặp sau 60 ;; Sudden confusion is never normal aging.|Lú lẫn đột ngột không bao giờ là do tuổi già.
 - Low cholesterol|Cholesterol thấp ;; It may be low in liver disease but does not cause confusion.|Có thể thấp trong bệnh gan nhưng không gây lú lẫn.
 ! This is hepatic encephalopathy. Lactulose removes ammonia through soft stools, about 2 to 3 a day. Look for bleeding or infection too.|Đây là bệnh não gan. Lactulose thải amoniac qua phân mềm, khoảng 2 đến 3 lần mỗi ngày. Tìm cả chảy máu hoặc nhiễm trùng.
 ? A resident with Parkinson disease is due for carbidopa-levodopa at 8:00. When do you give it?|Cư dân Parkinson có carbidopa-levodopa lúc 8:00. Cho khi nào?
@@ -227,13 +227,13 @@ C At 34 weeks, Ana has a headache and BP 166/112. She is started on IV magnesium
 ! Side-lying takes the womb off the big vein, so more blood reaches the placenta. Then stop oxytocin, give fluid, call.|Nằm nghiêng giúp tử cung không đè tĩnh mạch lớn, máu tới nhau nhiều hơn. Rồi ngưng oxytocin, truyền dịch, gọi bác sĩ.
 ? The water breaks and you see the cord. What do you do?|Vỡ ối và bạn thấy dây rốn. Làm gì?
 + Lift the baby's head off the cord with a gloved hand and call for help|Đeo găng, nâng đầu bé khỏi dây rốn và gọi hỗ trợ
-- Push the cord back in|Đẩy dây rốn vào ;; Handling the cord makes its vessels tighten.|Chạm vào dây rốn làm mạch của nó co lại.
+- Push the cord back in gently, then wait for the provider to come|Đẩy nhẹ dây rốn vào lại rồi chờ bác sĩ tới ;; Handling the cord makes its vessels tighten.|Chạm vào dây rốn làm mạch của nó co lại.
 - Have the mother walk|Cho mẹ đi lại ;; Gravity presses the head on the cord.|Trọng lực làm đầu đè lên dây rốn.
 - Wait for the next contraction|Chờ cơn gò tiếp theo ;; Each contraction cuts the baby's oxygen.|Mỗi cơn gò là một lần bé mất oxy.
 ! Keep your hand there until the cesarean begins. Knees to chest or head down helps too.|Giữ tay ở đó đến khi bắt đầu mổ lấy thai. Tư thế gối áp ngực hoặc đầu thấp cũng giúp.
 ? A patient on magnesium has no knee reflex and breathes 10 times a minute. What do you do?|Người đang truyền magie mất phản xạ gối, thở 10 lần một phút. Làm gì?
 + Stop the magnesium, support breathing, call, prepare calcium gluconate|Ngưng magie, hỗ trợ thở, gọi bác sĩ, chuẩn bị calcium gluconate
-- Lower the head of the bed and wait|Hạ đầu giường và chờ ;; Breathing may stop while you wait.|Có thể ngừng thở trong lúc chờ.
+- Lower the head of the bed, turn off the light and check again in one hour|Hạ đầu giường, tắt đèn và một giờ sau kiểm tra lại ;; Breathing may stop while you wait.|Có thể ngừng thở trong lúc chờ.
 - Give more fluid only|Chỉ truyền thêm dịch ;; It does not reverse magnesium fast enough.|Không đảo ngược magie đủ nhanh.
 - Record it as expected|Ghi là bình thường ;; Feeling warm is expected. Lost reflexes are a warning.|Thấy nóng người là thường gặp. Mất phản xạ là cảnh báo.
 ! Lost reflexes come before stopped breathing. Calcium is the antidote.|Mất phản xạ đến trước ngừng thở. Canxi là thuốc giải.
@@ -330,7 +330,7 @@ C A 10-month-old with vomiting has had no wet diaper for 8 hours and cries witho
 ! Play is how young children understand. "It gives your arm a hug" also works.|Trẻ nhỏ hiểu qua trò chơi. Câu "nó ôm tay con một cái" cũng hay.
 ? A child with hard breathing becomes quiet and sleepy. The rate drops from 50 to 20. What does it mean?|Trẻ đang thở mệt trở nên im và buồn ngủ. Nhịp thở giảm từ 50 còn 20. Nghĩa là gì?
 + The child is tired out and may stop breathing|Trẻ đã kiệt sức và có thể ngừng thở
-- The treatment worked|Điều trị có hiệu quả ;; A better child looks around, drinks and plays.|Trẻ đỡ thì nhìn quanh, uống nước, chơi.
+- The treatment worked and the child can rest now|Điều trị có hiệu quả, giờ trẻ nghỉ được rồi ;; A better child looks around, drinks and plays.|Trẻ đỡ thì nhìn quanh, uống nước, chơi.
 - It is nap time|Tới giờ ngủ trưa ;; Never assume sleep after hard breathing.|Không bao giờ được đoán là ngủ sau khi thở mệt.
 - The fever is gone|Hết sốt ;; Fever going down would not make a child hard to wake.|Hạ sốt không làm trẻ khó đánh thức.
 ! Muscles give up before the heart does. Call for help and support breathing now.|Cơ hô hấp bỏ cuộc trước tim. Gọi hỗ trợ và giúp thở ngay.
@@ -363,13 +363,13 @@ C A resident with dementia cries, "I want to go home to my mother."|Một cư d�
 ! It stays with the feeling and finds the exact worry, which you may be able to answer.|Câu này ở lại với cảm xúc và tìm đúng nỗi lo, có khi bạn giải đáp được.
 ? A patient says, "The FBI put a chip in my food." Best reply?|Người bệnh nói: "FBI bỏ chip vào đồ ăn của tôi." Trả lời nào tốt nhất?
 + "That sounds frightening. Would a sealed snack feel safer?"|"Nghe đáng sợ thật. Đồ ăn còn nguyên bao bì có làm bạn yên tâm hơn không?"
-- "That is not true."|"Không có đâu." ;; Arguing with a delusion makes it stronger and breaks trust.|Cãi lại hoang tưởng làm nó mạnh hơn và mất lòng tin.
+- "That is not true. Nobody can put a chip in your food."|"Không có đâu. Không ai bỏ chip vào đồ ăn được." ;; Arguing with a delusion makes it stronger and breaks trust.|Cãi lại hoang tưởng làm nó mạnh hơn và mất lòng tin.
 - "Yes, I saw them."|"Đúng, tôi thấy họ rồi." ;; Pretending feeds the false belief.|Giả vờ là nuôi niềm tin sai.
 - "Eat or I will call the doctor."|"Ăn đi, không tôi gọi bác sĩ." ;; A threat raises fear.|Đe dọa làm sợ thêm.
 ! Answer the feeling, not the content, and offer something real and safe.|Trả lời cảm xúc, không trả lời nội dung, rồi đưa ra một điều thật và an toàn.
 ? A visitor shouts at you with clenched fists. First step?|Người nhà la hét, nắm chặt tay. Việc đầu tiên?
 + Keep distance near the exit and speak low and slow|Giữ khoảng cách, đứng gần lối ra, nói nhỏ và chậm
-- Touch their shoulder to calm them|Chạm vai để trấn an ;; Touch can be taken as an attack.|Chạm vào có thể bị hiểu là tấn công.
+- Step close and touch their shoulder to calm them|Lại gần và chạm vai để trấn an ;; Touch can be taken as an attack.|Chạm vào có thể bị hiểu là tấn công.
 - Shout back so they hear you|La lại cho họ nghe ;; Your voice sets the level of the room.|Giọng bạn quyết định không khí trong phòng.
 - Turn your back and walk to the desk|Quay lưng đi về bàn ;; Never lose sight of an angry person.|Không để người đang giận ra khỏi tầm mắt.
 ! Space and a calm voice lower the danger. If it rises, leave and call security.|Khoảng cách và giọng bình tĩnh làm giảm nguy hiểm. Nếu căng hơn, rời đi và gọi bảo vệ.
@@ -408,11 +408,11 @@ C Mr. Gray was very sad for weeks. Today he is calm, and gives his watch to his 
 + Hold the dose and call the provider for a lithium level|Giữ liều lại và gọi bác sĩ để đo nồng độ lithium
 - Give it with food|Cho uống cùng thức ăn ;; The next dose could make it toxic.|Liều kế có thể gây ngộ độc nặng hơn.
 - Tell them to avoid salt|Khuyên bớt muối ;; Low salt makes the kidneys keep more lithium.|Ít muối làm thận giữ lithium nhiều hơn.
-- A fine tremor is expected, so continue|Run nhẹ là thường gặp nên cho tiếp ;; Fine is expected. Coarse with vomiting is toxicity.|Run nhẹ thì thường gặp. Run mạnh kèm nôn là ngộ độc.
+- Give it as usual, because a fine tremor is expected with lithium|Cho uống như thường, vì run nhẹ là hay gặp khi dùng lithium ;; Fine is expected. Coarse with vomiting is toxicity.|Run nhẹ thì thường gặp. Run mạnh kèm nôn là ngộ độc.
 ! Losing water and salt raises lithium in the blood.|Mất nước và muối làm lithium trong máu tăng.
 ? Which patient needs you most urgently?|Người nào cần bạn gấp nhất?
 + On haloperidol, temperature 103.8°F, stiff as a board|Đang dùng haloperidol, sốt 103,8°F, người cứng đờ
-- Manic, talking fast and pacing|Hưng cảm, nói nhanh, đi tới đi lui ;; Needs a quiet place, but is not dying right now.|Cần chỗ yên tĩnh nhưng chưa nguy hiểm tính mạng ngay.
+- Manic, talking fast, pacing the hall since breakfast|Hưng cảm, nói nhanh, đi tới đi lui từ sáng ;; Needs a quiet place, but is not dying right now.|Cần chỗ yên tĩnh nhưng chưa nguy hiểm tính mạng ngay.
 - Depressed, did not eat breakfast|Trầm cảm, bỏ bữa sáng ;; Important today, not this minute.|Quan trọng trong hôm nay, chưa phải ngay phút này.
 - Says the TV talks to him|Nói rằng TV nói chuyện với mình ;; An expected symptom. Check what it says, after the emergency.|Triệu chứng thường gặp. Hỏi TV nói gì, sau khi xử lý ca cấp cứu.
 ! This is neuroleptic malignant syndrome. Stop the drug, cool the patient, call rapid response.|Đây là hội chứng ác tính do thuốc an thần kinh. Ngưng thuốc, làm mát, gọi đội phản ứng nhanh.
@@ -444,12 +444,12 @@ C You notice that many residents get skin tears on bath days.|Bạn để ý nhi
 ? Which gives the strongest evidence that a treatment works?|Loại nào cho bằng chứng mạnh nhất rằng điều trị có hiệu quả?
 + Systematic review of randomized trials|Tổng quan hệ thống các thử nghiệm ngẫu nhiên
 - One randomized trial|Một thử nghiệm ngẫu nhiên ;; Strong, but one study can be wrong by chance.|Mạnh, nhưng một nghiên cứu có thể sai do tình cờ.
-- An expert on video|Một chuyên gia nói trên video ;; This is opinion, the weakest level.|Đó là ý kiến, mức yếu nhất.
+- An expert with 30 years of experience|Chuyên gia có 30 năm kinh nghiệm ;; This is opinion, the weakest level.|Đó là ý kiến, mức yếu nhất.
 - A case report|Báo cáo một ca ;; One patient cannot show whether it works for others.|Một người không chứng minh được cho người khác.
 ! Many good studies that agree are harder to fool than one.|Nhiều nghiên cứu tốt cùng kết luận thì khó sai hơn một.
 ? In a PICO question, what is C?|Trong câu hỏi PICO, C là gì?
 + What you compare with, often usual care|Cái để so sánh, thường là cách chăm sóc hiện tại
-- The cost|Chi phí ;; Important in real life, but not part of PICO.|Quan trọng ngoài đời nhưng không thuộc PICO.
+- The cost of the treatment for each patient|Chi phí điều trị cho mỗi người bệnh ;; Important in real life, but not part of PICO.|Quan trọng ngoài đời nhưng không thuộc PICO.
 - The cause of disease|Nguyên nhân bệnh ;; The problem belongs in P.|Vấn đề nằm ở P.
 - The conclusion|Kết luận ;; You do not have it yet. The result you measure is O.|Bạn chưa có. Kết quả đo được là O.
 ! Without a comparison you cannot say "better". Better than what?|Không có cái để so thì không nói được "tốt hơn". Tốt hơn cái gì?
@@ -491,13 +491,13 @@ C You must present in English and you feel nervous.|Bạn phải trình bày b�
 ! How people were chosen, compared and measured decides whether you can trust the rest.|Cách chọn, so sánh và đo lường quyết định có tin được phần còn lại không.
 ? A trial starts with 200 people and ends with 90. What worries you?|Một thử nghiệm bắt đầu 200 người, kết thúc còn 90. Lo điều gì?
 + Those who left may differ from those who stayed|Người bỏ cuộc có thể khác người ở lại
-- Nothing, 90 is enough|Không gì, 90 là đủ ;; The number is not the only issue. Who left matters more.|Số lượng không phải vấn đề duy nhất. Ai bỏ đi mới quan trọng.
+- Nothing, because 90 people is a large enough group|Không có gì, vì 90 người là đủ lớn ;; The number is not the only issue. Who left matters more.|Số lượng không phải vấn đề duy nhất. Ai bỏ đi mới quan trọng.
 - The study is too long|Nghiên cứu quá dài ;; Length alone is not a fault.|Dài không phải là lỗi.
 - The authors made up data|Tác giả bịa số liệu ;; Dropping out is no proof of that. Do not jump to it.|Bỏ cuộc không chứng minh điều đó. Đừng vội kết luận.
 ! If people left because the treatment made them sick, the result looks better than the truth.|Nếu họ bỏ vì điều trị làm mệt, kết quả sẽ đẹp hơn sự thật.
 ? Which detail must stay out of a case presentation?|Chi tiết nào không được đưa vào bài trình bày ca bệnh?
 + The patient's name and date of birth|Tên và ngày sinh người bệnh
-- Age range and diagnosis|Khoảng tuổi và chẩn đoán ;; Needed to understand the case, and does not identify the person by itself.|Cần để hiểu ca bệnh, tự nó không cho biết là ai.
+- Age range, diagnosis and lab results|Khoảng tuổi, chẩn đoán và kết quả xét nghiệm ;; Needed to understand the case, and does not identify the person by itself.|Cần để hiểu ca bệnh, tự nó không cho biết là ai.
 - Lab results|Kết quả xét nghiệm ;; Fine without a name or record number.|Được, nếu không có tên hay số hồ sơ.
 - What the nurse did|Y tá đã làm gì ;; This is the heart of the case.|Đây là phần chính của ca.
 ! Privacy stays with the patient even in class. A rare story can identify someone too.|Quyền riêng tư đi theo người bệnh vào cả lớp học. Câu chuyện quá hiếm cũng có thể lộ danh tính.
@@ -527,7 +527,7 @@ C You almost gave a double dose, but the scanner stopped you.|Bạn suýt cho g�
 - Report it, no shame in it. Ask the pharmacy to separate the boxes.|Báo cáo, không có gì phải xấu hổ. Đề nghị nhà thuốc để hai hộp tách ra.
 ? Why report a near miss when nobody was hurt?|Vì sao phải báo near miss dù không ai bị hại?
 + It shows a weak spot before it hurts someone|Nó cho thấy chỗ yếu trước khi có người bị hại
-- To punish the nurse|Để phạt y tá ;; Punishment teaches people to hide mistakes.|Phạt chỉ dạy người ta giấu lỗi.
+- To find out which nurse should be punished|Để tìm xem y tá nào phải bị phạt ;; Punishment teaches people to hide mistakes.|Phạt chỉ dạy người ta giấu lỗi.
 - Because the patient must pay|Vì người bệnh phải trả tiền ;; It has nothing to do with the bill.|Không liên quan gì tới hóa đơn.
 - You should not, it wastes time|Không cần, tốn thời gian ;; A few minutes now can prevent a death later.|Vài phút bây giờ có thể ngăn một ca tử vong sau này.
 ! Near misses are free lessons. Safe hospitals collect them.|Near miss là bài học miễn phí. Bệnh viện an toàn luôn thu thập chúng.
@@ -539,7 +539,7 @@ C You almost gave a double dose, but the scanner stopped you.|Bạn suýt cho g�
 ! Look at the result first, then Act: keep, change or drop.|Nhìn kết quả trước, rồi mới Act: giữ, sửa hoặc bỏ.
 ? A famous person is on your floor, not your patient. A coworker asks you to open the chart. You...|Người nổi tiếng nằm ở khoa bạn nhưng không phải người bệnh của bạn. Đồng nghiệp nhờ mở hồ sơ. Bạn...
 + Refuse, because you are not caring for this patient|Từ chối, vì bạn không chăm sóc người này
-- Open it quickly and close it|Mở nhanh rồi đóng ;; Every click is recorded. Nurses lose jobs over this.|Mọi cú bấm đều được lưu. Có y tá mất việc vì chuyện này.
+- Open it for a moment, then close it without saving|Mở xem một chút rồi đóng, không lưu gì ;; Every click is recorded. Nurses lose jobs over this.|Mọi cú bấm đều được lưu. Có y tá mất việc vì chuyện này.
 - Let the coworker use your login|Cho đồng nghiệp dùng tài khoản của bạn ;; Then the record shows you did it.|Hồ sơ sẽ ghi chính bạn làm.
 - Look only at the name|Chỉ xem tên ;; Any look without a care reason is a violation.|Xem mà không vì chăm sóc đều là vi phạm.
 ! Access is for care only. Curiosity is not a reason.|Chỉ được mở hồ sơ để chăm sóc. Tò mò không phải lý do.

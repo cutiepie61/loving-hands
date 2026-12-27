@@ -18,8 +18,10 @@ export function touchDay(){const d=dayNo();if(S.last===d)return;S.streak=S.last=
 export function xp(n){S.xp+=n;touchDay();save()}
 // language
 export const t=(e,v)=>S.lang==='en'?e:v;                                   // interface words
-export const bi=(e,v)=>S.lang==='en'?`<span class="en" lang="en">${esc(e)}</span>`:S.lang==='vi'?`<span class="vi" lang="vi">${esc(v)}</span>`:e===v?esc(e):`<span class="en" lang="en">${esc(e)}</span><span class="vi" lang="vi">${esc(v)}</span>`;
-export const nm=(e,v)=>S.lang==='en'?esc(e):`${esc(e)}<small lang="vi">${esc(v)}</small>`; // term names always keep English
+// Skip the Vietnamese line when it only repeats the English one (numbers, units, names).
+const flat=s=>String(s).replace(/đến/g,'to').replace(/(\d)[.,](?=\d)/g,'$1.').trim();export const same=(e,v)=>e===v||flat(e)===flat(v);
+export const bi=(e,v)=>S.lang==='en'?`<span class="en" lang="en">${esc(e)}</span>`:S.lang==='vi'?`<span class="vi" lang="vi">${esc(v)}</span>`:same(e,v)?esc(e):`<span class="en" lang="en">${esc(e)}</span><span class="vi" lang="vi">${esc(v)}</span>`;
+export const nm=(e,v)=>S.lang==='en'||e===v?esc(e):`${esc(e)}<small lang="vi">${esc(v)}</small>`; // term names always keep English
 // The nursing home's name: one of these, or the student's own words.
 export const HOMES=[['Loving Hands Home','Mái Ấm Yêu Thương'],['Kindheart House','Nhà Nhân Ái'],['Open Arms Home','Vòng Tay Rộng Mở'],['Compassion Garden','Vườn Thấu Cảm'],['Gentle Care Home','Nhà Dịu Dàng'],['Warm Heart Haven','Mái Nhà Ấm Lòng']];
 export const home=()=>S.home&&typeof S.home==='string'?[S.home,S.home]:HOMES[S.home?.i]||HOMES[0];
@@ -36,7 +38,7 @@ export async function say(text,lang='en',btn,rate=S.rate){if(!text)return;btnOn?
 export function hush(){try{tts?.stop();speechSynthesis?.cancel()}catch{}}
 export const spk=(s,l='en',c='')=>`<button class="spk ${c}" data-say="${esc(s)}" data-l="${l}" aria-label="${esc(t('Listen: ','Nghe: ')+s.slice(0,60))}">${ico.spk}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();e.stopPropagation();say(b.dataset.say,b.dataset.l||'en',b)}},true);
-let tt;export function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
+let tt;export const untoast=()=>{clearTimeout(tt);$('#toast')?.classList.remove('on')};export function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
 export function dialog(html,cls=''){const d=$('#dlg');d.className=cls;d.innerHTML=`<div class="dl"><button class="ic x" data-x aria-label="${t('Close','Đóng')}">${ico.no}</button>${html}</div>`;$('[data-x]',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};if(!d.open)d.showModal();return d}
 let smp=null;export async function initAI(){if(window.claude?.use){try{smp=await claude.use('sample')}catch{}}}export const ai=()=>smp;
 // spaced repetition: box 0..6
@@ -61,4 +63,6 @@ const QTYPE=new Set(['nclex','gq','sq']);export const isQ=c=>QTYPE.has(c.type);
 export const card=id=>idx.get(id),allCards=()=>idx;
 export function fmt(n){return n>=1000?n.toLocaleString('en-US'):String(n)}
 export const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-export function search(q,n=30){q=strip(q.trim());if(!q)return[];const r=[];for(const[id,c]of idx){if(isQ(c))continue;const e=strip(c.en),v=strip(c.vi||''),x=strip((c.o.plain||'')+' '+(c.o.en||'')+' '+(c.o.ex||''));let s=e.startsWith(q)||v.startsWith(q)?0:e.includes(q)||v.includes(q)?1:x.includes(q)?2:-1;if(s>=0)r.push([s,e.length,id])}return r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,n).map(x=>x[2])}
+// With accents typed, words that match them exactly come first: thận before thần.
+export const accent=q=>{q=q.trim().normalize('NFC').toLowerCase();return strip(q)===q?null:s=>String(s||'').normalize('NFC').toLowerCase().includes(q)};
+export function search(q,n=30){const ex=accent(q);q=strip(q.trim());if(!q)return[];const r=[];for(const[id,c]of idx){if(isQ(c))continue;const e=strip(c.en),v=strip(c.vi||''),x=strip((c.o.plain||'')+' '+(c.o.en||'')+' '+(c.o.ex||''));let s=e.startsWith(q)||v.startsWith(q)?0:e.includes(q)||v.includes(q)?1:x.includes(q)?2:-1;if(s>=0)r.push([ex&&!ex(c.vi)&&!ex(c.en)?s+5:s,e.length,id])}return r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,n).map(x=>x[2])}

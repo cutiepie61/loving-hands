@@ -9,7 +9,7 @@ import {VIEWS,MOVES} from './views.js';
 const V=(...a)=>new T.Vector3(...a);
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC={play:svg('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'),pause:svg('<path d="M8 5v14M16 5v14"/>'),plus:svg('<path d="M12 5v14M5 12h14"/>'),minus:svg('<path d="M5 12h14"/>'),home:svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/>'),full:svg('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),small:svg('<path d="M20 10h-6V4M4 14h6v6M14 10l6-6M10 14l-6 6"/>')};
-export const PAL=['#4f9fdc','#d99a12','#d63a6a','#3f9f43','#8a4fb0','#e06a24','#1f9488','#a5581a','#5c6bc0','#93981c','#d94f97','#5b7884'];
+export const PAL=['#397bac','#996c03','#d13867','#308433','#8a4fb0','#bb581c','#198276','#a5581a','#5c6bc0','#757912','#c14587','#5b7884'];
 
 // ---------------------------------------------------------------- the box on the page
 // spec: {key, img, w, h, names:[[en,vi]…], map|micro}
@@ -71,7 +71,7 @@ class Viewer{
   // -------------------------------------------------------------- colours
   paint(){this.model.paint?.({sel:this.sel,coded:this.coded});$$('.v3n button',this.box).forEach((b,i)=>b.classList.toggle('on',i===this.sel));this.draw()}
   // -------------------------------------------------------------- labels
-  labels(){const n=$('.v3n',this.box);n.innerHTML=this.parts.map((p,i)=>`<button style="--c:${PAL[i%12]}" aria-label="${esc(this.model.names[i][0])}"><i>${i+1}</i><span lang="${S.lang==='vi'?'vi':'en'}">${esc(S.lang==='vi'?this.model.names[i][1]:this.model.names[i][0])}</span></button>`).join('');this.lb=$$('button',n);this.lb.forEach((b,i)=>b.onclick=()=>this.pick(i===this.sel?-1:i));$('.v3l',this.box).innerHTML=this.parts.map((_,i)=>`<path stroke="${PAL[i%12]}"/><circle r="3.500" fill="${PAL[i%12]}"/>`).join('');this.ln=$$('.v3l path',this.box);this.dt=$$('.v3l circle',this.box);this.side=[];n.classList.toggle('nn',!this.names)}
+  labels(){const n=$('.v3n',this.box);n.innerHTML=this.parts.map((p,i)=>`<button style="--c:${PAL[i%12]}" aria-label="${esc(this.model.names[i][0])}"><i>${i+1}</i><span lang="${S.lang==='vi'?'vi':'en'}">${esc(S.lang==='vi'?this.model.names[i][1]:this.model.names[i][0].replace('Semitendinosus','Semiten\u00addinosus'))}</span></button>`).join('');this.lb=$$('button',n);this.lb.forEach((b,i)=>b.onclick=()=>this.pick(i===this.sel?-1:i));$('.v3l',this.box).innerHTML=this.parts.map((_,i)=>`<path stroke="${PAL[i%12]}"/><circle r="3.500" fill="${PAL[i%12]}"/>`).join('');this.ln=$$('.v3l path',this.box);this.dt=$$('.v3l circle',this.box);this.side=[];n.classList.toggle('nn',!this.names)}
   // Labels live in two columns; within a column they are sorted by height and pushed apart, so numbers never touch.
   place(){const w=this.host.clientWidth,h=this.host.clientHeight,q=V(),N=this.parts.length,a=[];this.root.updateMatrixWorld();for(let i=0;i<N;i++){const p=this.model.anchor(i,q,this.cam);if(!p){a.push(null);continue}p.project(this.cam);a.push({i,x:(p.x+1)/2*w,y:(1-p.y)/2*h,off:p.z>1||p.x<-1.15||p.x>1.15||p.y<-1.15||p.y>1.15})}
     const on=a.filter(p=>p&&!p.off),mid=on.length?on.map(p=>p.x).sort((x,y)=>x-y)[on.length>>1]:w/2;const narrow=w<560,rowH=this.rowH??=Math.max(30,...this.lb.map(b=>b.offsetHeight))+4;const cap=Math.max(1,Math.floor((h-16)/rowH));

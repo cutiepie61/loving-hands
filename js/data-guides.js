@@ -135,7 +135,7 @@ X
 - Ligament joins bone to bone. Tendon joins muscle to bone.|Ligament (dây chằng) nối xương với xương. Tendon (gân) nối cơ với xương.
 ? After a cast, which sign needs help now?|Sau khi bó bột, dấu hiệu nào cần báo ngay?
 + Pain that grows even after pain medicine, with numb fingers|Đau tăng dù đã uống thuốc, kèm tê ngón
-- Mild itching|Ngứa nhẹ
+- Mild itching under the cast that comes and goes in the evening|Ngứa nhẹ trong bột, lúc có lúc không vào buổi tối
 - A warm cast on the first day|Bột ấm trong ngày đầu
 ! This may be compartment syndrome: pressure inside the muscle cuts off blood.|Có thể là hội chứng chèn ép khoang: áp lực trong cơ làm nghẽn máu.
 ? What joins bone to bone?|Cái gì nối xương với xương?
@@ -251,7 +251,7 @@ X
 ! This is fight or flight.|Đây là phản ứng chiến đấu hay bỏ chạy.
 ? What do you note first when you suspect a stroke?|Nghi đột quỵ, bạn ghi lại điều gì trước tiên?
 + The last time the person was known to be well|Giờ cuối cùng người đó còn bình thường
-- What they ate yesterday|Hôm qua ăn gì
+- What they ate and drank for breakfast this morning|Sáng nay họ đã ăn và uống những gì
 - Their weight last month|Cân nặng tháng trước
 ! Clot-dissolving treatment has a time limit from that moment.|Thuốc tan cục máu đông có giới hạn thời gian tính từ lúc đó.
 `],
@@ -301,7 +301,7 @@ X
 ? Sudden painful red eye with halos around lights means…|Mắt đỏ đau đột ngột, thấy quầng quanh đèn nghĩa là…
 + An emergency: possible acute glaucoma|Cấp cứu: có thể tăng nhãn áp cấp
 - Normal aging|Lão hóa bình thường
-- Dry eye, wait a week|Khô mắt, chờ một tuần
+- Dry eye: use drops and wait one week|Khô mắt: nhỏ thuốc và chờ một tuần
 ! Pressure can blind the eye within hours.|Áp lực có thể gây mù trong vài giờ.
 `],
 ['how-endo','Endocrine system|Hệ nội tiết','pithormones',`
@@ -350,7 +350,7 @@ X
 ? Which gland do you study first?|Nên học tuyến nào trước?
 + Hypothalamus and pituitary|Vùng dưới đồi và tuyến yên
 - Thymus|Tuyến ức
-- Ovaries|Buồng trứng
+- The ovaries and the testes|Buồng trứng và tinh hoàn
 ! They control most of the others.|Chúng điều khiển hầu hết các tuyến khác.
 ? TSH is high and T4 is low. The person has…|TSH cao, T4 thấp. Người này bị…
 + Hypothyroidism|Suy giáp
@@ -365,7 +365,7 @@ X
 ? After thyroid surgery a patient feels tingling around the mouth. Which gland may be hurt?|Sau mổ tuyến giáp, người bệnh tê quanh miệng. Tuyến nào có thể bị tổn thương?
 + Parathyroid, so calcium is low|Cận giáp, nên canxi thấp
 - Pineal|Tuyến tùng
-- Pancreas|Tuyến tụy
+- Pancreas, so blood sugar is low|Tuyến tụy, nên đường huyết thấp
 ! Four tiny parathyroids sit behind the thyroid.|Bốn tuyến cận giáp nhỏ nằm sau tuyến giáp.
 `],
 ['how-blood','Blood|Máu','hemopoiesis',`
@@ -402,7 +402,7 @@ X
 - Aspirin and clopidogrel work on platelets. Heparin and warfarin work on clotting factors.|Aspirin và clopidogrel tác động tiểu cầu. Heparin và warfarin tác động yếu tố đông máu.
 ? First action in a transfusion reaction?|Việc đầu tiên khi có phản ứng truyền máu?
 + Stop the transfusion|Ngừng truyền máu
-- Slow it down|Truyền chậm lại
+- Slow it down and watch|Truyền chậm lại và theo dõi
 - Give a blanket|Đắp chăn
 ! Every drop more can hurt the kidneys.|Mỗi giọt thêm có thể hại thận.
 ? Neutrophils are very low. What is the main danger?|Bạch cầu trung tính rất thấp. Nguy hiểm chính là gì?
@@ -413,7 +413,7 @@ X
 ? Platelets are 18,000. Which care is right?|Tiểu cầu 18.000. Chăm sóc nào đúng?
 + Soft toothbrush, electric razor, no falls|Bàn chải mềm, dao cạo điện, tránh ngã
 - Daily aspirin|Aspirin mỗi ngày
-- IM injections|Tiêm bắp
+- IM injections instead of IV, to save the veins|Tiêm bắp thay vì tĩnh mạch, để giữ ven
 ! Low platelets mean bleeding with small injuries.|Tiểu cầu thấp thì va nhẹ cũng chảy máu.
 `],
 ['how-heart','Heart|Tim','heartwall',`
@@ -515,12 +515,12 @@ X
 - Raise legs for vein problems. Do not raise them high for artery problems.|Bệnh tĩnh mạch thì kê chân cao. Bệnh động mạch thì không kê cao.
 ? Lisinopril blocks which step?|Lisinopril chặn bước nào?
 + ACE, the change to angiotensin II|ACE, bước đổi thành angiotensin II
-- Renin release|Tiết renin
+- Renin, the enzyme the kidney sends out|Renin, men do thận tiết ra
 - The aldosterone receptor|Thụ thể aldosterone
 ! Names ending in -pril are ACE inhibitors.|Tên kết thúc bằng -pril là thuốc ức chế ACE.
 ? One calf is red, warm and swollen. What do you do?|Một bắp chân đỏ, ấm, sưng. Bạn làm gì?
 + Do not massage it, report now|Không xoa bóp, báo ngay
-- Massage it|Xoa bóp
+- Massage it and put on a heat pack|Xoa bóp và chườm nóng
 - Walk it off|Đi bộ cho đỡ
 ! It may be a DVT. Rubbing can send the clot to the lung.|Có thể là DVT. Xoa bóp có thể đẩy cục máu lên phổi.
 ? Where does oxygen leave the blood?|Oxy rời máu ở đâu?
@@ -605,7 +605,7 @@ X
 ! It is a barrier that works on every germ.|Đó là rào chắn tác động lên mọi vi trùng.
 ? HIV attacks which cell?|HIV tấn công tế bào nào?
 + Helper T cell (CD4)|T hỗ trợ (CD4)
-- Red cell|Hồng cầu
+- Red cell (erythrocyte)|Hồng cầu (erythrocyte)
 - Platelet|Tiểu cầu
 ! Without the commander, all other troops are weak.|Mất chỉ huy thì mọi đội quân đều yếu.
 ? First medicine for anaphylaxis?|Thuốc đầu tiên khi sốc phản vệ?
@@ -680,7 +680,7 @@ X
 ? Which early sign tells you oxygen is low?|Dấu hiệu sớm nào cho biết thiếu oxy?
 + Restlessness and confusion|Bứt rứt, lú lẫn
 - Blue lips|Môi tím
-- Slow heartbeat|Tim chậm
+- A slow heartbeat, under 50|Tim đập chậm, dưới 50
 ! The brain complains first.|Não lên tiếng đầu tiên.
 `],
 ['how-gut','Digestive system|Hệ tiêu hóa','gutwall',`
@@ -732,7 +732,7 @@ X
 ! The gallbladder only stores it.|Túi mật chỉ trữ.
 ? Black, sticky stool in a man who takes ibuprofen every day. What now?|Người uống ibuprofen mỗi ngày, phân đen và dính. Làm gì?
 + Report now: possible stomach bleeding|Báo ngay: có thể chảy máu dạ dày
-- Wait for the next stool|Chờ lần đi tiêu sau
+- Wait and look again at the next stool|Chờ và xem lại lần đi tiêu sau
 - Give more fiber|Cho thêm chất xơ
 ! NSAIDs can cause ulcers that bleed.|NSAID có thể gây loét chảy máu.
 `],
@@ -772,13 +772,13 @@ X
 ! That is why it is called a loop diuretic. It also loses potassium.|Vì vậy gọi là lợi tiểu quai. Nó cũng làm mất kali.
 ? Which urine output worries you in an adult?|Lượng nước tiểu nào đáng lo ở người lớn?
 + 20 mL an hour for several hours|20 mL mỗi giờ trong vài giờ
-- 60 mL an hour|60 mL mỗi giờ
+- 60 mL an hour, light yellow in color|60 mL mỗi giờ, màu vàng nhạt
 - 1,500 mL a day|1.500 mL mỗi ngày
 ! Aim for at least about 0.5 mL per kg per hour.|Mục tiêu ít nhất khoảng 0,5 mL mỗi kg mỗi giờ.
 ? Sugar in the urine suggests…|Có đường trong nước tiểu gợi ý…
 + Blood sugar is too high for the tubules to take it all back|Đường huyết quá cao, ống thận không lấy lại hết
 - A normal kidney|Thận bình thường
-- Too little water|Uống ít nước
+- The person drinks too little water, so the urine is concentrated|Người đó uống ít nước nên nước tiểu bị cô đặc
 ! Above about 180 mg/dL the sugar spills over. Some drugs (SGLT2 inhibitors) also do this on purpose.|Trên khoảng 180 mg/dL thì đường tràn ra. Vài thuốc (SGLT2 inhibitor) cũng cố ý làm vậy.
 `],
 ['how-fluid','Fluids, electrolytes, acid and base|Dịch, điện giải, axit và bazơ','compartments',`
