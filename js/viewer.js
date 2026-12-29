@@ -52,7 +52,7 @@ class Viewer{
   fail(){this.msg(t('The 3D model could not load. The picture still works.','Không tải được mô hình 3D. Bạn vẫn xem được hình.'))}
   // -------------------------------------------------------------- framing
   margin(){const w=this.host.clientWidth;return this.names?(w<560?Math.min(118,w*.31):Math.min(210,w*.26)):46}
-  size(first){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;if(!this.r)return;this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(first||this.sel<0&&!this.moved)this.frame(first?0:0);this.draw()}
+  size(first){const w=this.host.clientWidth||300,h=this.host.clientHeight||300;if(!this.r)return;this.r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:2));this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();if(first||this.sel<0&&!this.moved)this.frame(first?0:0);this.draw()}
   // camera place that fits a set of points between the label columns
   fit(pts,dir,k=1.06){const f=dir.clone().normalize(),up=Math.abs(f.y)>.98?V(0,0,-1):V(0,1,0),x=V().crossVectors(up,f).normalize(),y=V().crossVectors(f,x);let a=[1e9,-1e9,1e9,-1e9,-1e9];for(const p of pts){const u=p.dot(x),v=p.dot(y),z=p.dot(f);a=[Math.min(a[0],u),Math.max(a[1],u),Math.min(a[2],v),Math.max(a[3],v),Math.max(a[4],z)]}
     const w=this.host.clientWidth||300,h=this.host.clientHeight||300,use=Math.max(.3,(w-2*this.margin())/w),tan=Math.tan(this.cam.fov/2*Math.PI/180);const mid=pts.reduce((s,p)=>s+p.dot(f),0)/pts.length;
@@ -88,7 +88,9 @@ class Viewer{
   setFull(on){this.full=on;const e=this.el;if(on){this.ph=document.createElement('div');this.ph.style.height=e.offsetHeight+'px';e.replaceWith(this.ph);document.body.append(e);e.classList.add('full');e.focus({preventScroll:true})}else{e.classList.remove('full');this.ph.isConnected?this.ph.replaceWith(e):e.remove();this.ph=null}this.touchMode();this.bar();this.rowH=null;this.names=this.box.clientWidth>=560||this.model.slim||this.names;requestAnimationFrame(()=>{this.size();if(this.sel>=0)this.pick(this.sel,1);else this.frame()})}
   // -------------------------------------------------------------- loop
   draw(){if(this.q||this.dead||document.hidden||!this.model)return;this.q=requestAnimationFrame(n=>{this.q=0;this.step(n)})}
-  step(n){if(this.dead||!this.r)return;const dt=Math.min(.06,(n-(this.pt||n))/1000);this.pt=n;let more=false;this.again=false;
+  step(n){if(this.dead||!this.r)return;
+    if(innerWidth<760&&this.play&&!this.fly&&!this.held&&n-(this.lr||0)<31)return this.draw();this.lr=n;
+    const dt=Math.min(.06,(n-(this.pt||n))/1000);this.pt=n;let more=false;this.again=false;
     if(this.play){this.time+=dt;clock.value=this.time;if(!this.model.tick?.(this.time,this)&&!this.held&&!this.fly&&this.sel<0)this.root.rotation.y=Math.sin(this.time*.45)*.42;more=true}
     const g=this.model;if(g.apart){this.gv??=0;const d=this.gap-this.gv;if(Math.abs(d)>.002){this.gv+=d*Math.min(1,dt*7+.05);more=true}else this.gv=this.gap;g.apart(this.gv)}
     if(this.fly){const f=this.fly,u=Math.min(1,(n-f.t)/f.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;this.cam.position.lerpVectors(f.a,f.b,e);this.ctl.target.lerpVectors(f.c,f.d,e);if(u>=1)this.fly=null;more=true}

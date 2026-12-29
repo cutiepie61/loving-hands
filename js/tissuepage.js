@@ -1,12 +1,17 @@
 // Tissues under the microscope: a 3D block of the tissue beside the flat slide.
 import {$,$$,S,t,bi,nm,esc,save,today,shuf,pickN} from './core.js';
-import {TIS,GRP,BLOOD,TQ} from './data-tissue.js';
+import {TIS,GRP,BLOOD,TQ,T3} from './data-tissue.js';
 import {slide,cellPic,marksOf} from './slides.js';
-import {viewerHTML,watchViewers,openViewer,stopViewer} from './viewer.js';
+import {viewerHTML,watchViewers,openViewer,stopViewer,PAL} from './viewer.js';
 import {qLes} from './quiz.js';
 const byId=id=>TIS.find(x=>x.id===id);
 const gname=g=>GRP.find(x=>x[0]===g);
 const prev=src=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+const plist=key=>{const a=T3[key]||[];return a.length?`<ol class="v3list">${a.map((n,i)=>`<li data-p="${i}" style="--c:${PAL[i%12]}"><button data-hi="${i}"><i>${i+1}</i><span>${nm(n.e,n.v)}</span></button></li>`).join('')}</ol>`:''};
+const wireList=root=>{$$('.v3list',root).forEach(ol=>{const v3=$('.v3',ol.parentNode);if(!v3)return;
+  const mark=i=>$$('li[data-p]',ol).forEach(x=>x.classList.toggle('on',+x.dataset.p===i));
+  v3.addEventListener('part',e=>mark(e.detail));
+  $$('[data-hi]',ol).forEach(b=>b.onclick=async()=>{const i=+b.dataset.hi;mark(i);try{(await openViewer(v3)).pick(i)}catch{}})})};
 export function stopTissue(){stopViewer()}
 export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
  let cur=S.tis||'squamous',zoom=1,labels=true,view=S.tisv||'3d',cell=S.tisb||'rbc';
@@ -15,6 +20,7 @@ export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
   <div class="tistop"></div><div class="tisbody"></div></div>`;
  const top=$('.tistop',main),body=$('.tisbody',main);
  const head=()=>{const c=byId(cur),i=TIS.indexOf(c);
+  const wide=matchMedia('(min-width:1000px)').matches;
   top.innerHTML=`<div class="tispick">
     <button class="rnd" data-go="-1" aria-label="${t('Previous slide','Tiêu bản trước')}">‹</button>
     <label class="vh" for="tsel">${t('Choose a tissue','Chọn một mô')}</label>
@@ -22,16 +28,17 @@ export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
     <button class="rnd" data-go="1" aria-label="${t('Next slide','Tiêu bản sau')}">›</button></div>
    <div class="tistabs"><button class="tab" data-v="3d" aria-pressed="${view==='3d'}">${t('3D model','Mô hình 3D')}</button><button class="tab" data-v="sl" aria-pressed="${view==='sl'}">${t('Slide','Tiêu bản')}</button></div>
    <div class="tispanes" data-show="${view}">
-    <div class="tp3">${viewerHTML('micro','ts_'+c.id,prev(slide(c.id,{zoom:1,marks:false,size:360})),t(...c.t))}</div>
-    <div class="tpsl"><div class="slbox"><div class="slfld">${slide(c.id,{zoom,marks:labels,size:340})}</div></div>
+    <div class="tp3">${wide||view==='3d'?viewerHTML('micro','ts_'+c.id,prev(slide(c.id,{zoom:1,marks:false,size:360})),t(...c.t))+plist('ts_'+c.id):''}</div>
+    <div class="tpsl">${wide||view==='sl'?`<div class="slbox"><div class="slfld">${slide(c.id,{zoom,marks:labels,size:340})}</div></div>
      <div class="slbar"><span class="row"><button class="chip" data-z="1" aria-pressed="${zoom===1}">10×</button><button class="chip" data-z="2" aria-pressed="${zoom===2}">40×</button><button class="chip" data-lab aria-pressed="${labels}">${t('Numbers','Số')}</button></span></div>
-     <ol class="slk">${marksOf(c.id).map(m=>`<li>${bi(m[2],m[3])}</li>`).join('')}</ol></div>
+     <ol class="slk">${marksOf(c.id).map(m=>`<li>${bi(m[2],m[3])}</li>`).join('')}</ol>`:''}</div>
    </div>`;
+  wireList(top);
   $('#tsel',top).onchange=e=>{cur=e.target.value;S.tis=cur;save();head();draw();watchViewers(main)};
   $$('[data-go]',top).forEach(b=>b.onclick=()=>{const n=(TIS.length+i+ +b.dataset.go)%TIS.length;cur=TIS[n].id;S.tis=cur;save();head();draw();watchViewers(main)});
   $$('[data-v]',top).forEach(b=>b.onclick=()=>{view=b.dataset.v;S.tisv=view;save();head();draw();watchViewers(main)});
   $$('[data-z]',top).forEach(b=>b.onclick=()=>{zoom=+b.dataset.z;head()});
-  $('[data-lab]',top).onclick=()=>{labels=!labels;head()}};
+  const lb=$('[data-lab]',top);if(lb)lb.onclick=()=>{labels=!labels;head()}};
  const draw=()=>{const c=byId(cur);
   body.innerHTML=`<h1 class="ech">${nm(...c.t)}<small class="mute"> ${t(...gname(c.g).slice(1,3))}</small></h1>
   <dl class="nlist">
@@ -51,12 +58,12 @@ export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
   <div class="bcview"></div>
   <p class="small mute">${bi('The 3D blocks and the slides here are both built in code to show the pattern, not photographs of real tissue, and the numbers are usual adult ranges that each laboratory sets for itself.','Khối 3D và các tiêu bản ở đây đều dựng bằng mã để cho thấy kiểu hình, không phải ảnh chụp mô thật, và các con số là khoảng thường gặp ở người lớn mà mỗi phòng xét nghiệm tự quy định.')}</p>`;
   const bv=$('.bcview',body),drawCell=()=>{const b=BLOOD.find(x=>x.id===cell)||BLOOD[0];
-   bv.innerHTML=`<div class="bc3">${viewerHTML('micro','bc_'+b.id,prev(cellPic(b.id,240)),t(...b.t))}</div>
+   bv.innerHTML=`<div class="bc3">${viewerHTML('micro','bc_'+b.id,prev(cellPic(b.id,240)),t(...b.t))}${plist('bc_'+b.id)}</div>
     <div class="bcx"><h3>${nm(...b.t)}<small class="mute"> ${t(...b.p)}</small></h3>
      <dl class="nlist"><div><dt>${t('Looks like','Trông như')}</dt><dd>${bi(...b.n)}</dd></div>
      <div><dt>${t('Job','Nhiệm vụ')}</dt><dd>${bi(...b.j)}</dd></div>
      <div><dt>${t('In the ward','Trên lâm sàng')}</dt><dd>${bi(...b.b)}</dd></div></dl></div>`;
-   watchViewers(main)};
+   wireList(bv);watchViewers(main)};
   $$('[data-b]',body).forEach(b=>b.onclick=()=>{cell=b.dataset.b;S.tisb=cell;save();
    $$('[data-b]',body).forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===cell));drawCell()});
   drawCell();
