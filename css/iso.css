@@ -260,3 +260,7 @@ main{scroll-padding-bottom:90px}
 .v3list span{font:700 max(13px,.95em)/1.18 var(--head)}
 .v3list small{display:block;font-weight:600;font-size:max(13px,.82em);color:var(--mute)}
 .tis .v3s,.bc3 .v3s{height:min(68vw,320px)}
+.zn.jk{text-align:center;padding:20px 16px;background:var(--soft);border-color:var(--cherry)}
+.jkl{font:700 max(16px,1.15em)/1.4 var(--head);margin:0}
+.jkv{margin:8px 0 0;font-size:max(13px,.95em);opacity:.85}
+.jk .spk{margin-top:10px}
