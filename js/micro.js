@@ -202,3 +202,169 @@ export function microModel(key){seed=7+key.length*31;bag=[];const b=B[key](),mat
     tick:t=>{b.ticks.forEach(f=>f(t));return !!b.still},dispose:()=>{g.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});mats.length=0}}}
 useMicro(microModel);
 export{V,TAU,rr,mat,clear,mesh,ball,tube,rod,inst,reset,part,rbc,B};
+
+// ================================================================================================
+// Tissue slides in 3D. One builder per family; the key is "ts_" plus the slide id.
+// Same block of tissue as the flat slide, so the pattern on the slide and the shape here match.
+const stripeTex=(c1,c2,dark,n=26)=>{const cv=document.createElement('canvas');cv.width=4;cv.height=n*12;const x=cv.getContext('2d');
+ for(let i=0;i<n;i++){x.fillStyle=c1;x.fillRect(0,i*12,4,7);x.fillStyle=c2;x.fillRect(0,i*12+7,4,3);x.fillStyle=dark;x.fillRect(0,i*12+10,4,2)}
+ const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(1,3);return tx};
+const boxGeo=(w,h,d,r=.03)=>round(w,h,d,Math.min(r,Math.min(w,h,d)/2.2));
+const gridList=(nx,nz,w,d,f)=>{const l=[];for(let i=0;i<nx;i++)for(let k=0;k<nz;k++){const x=(i-(nx-1)/2)*w,z=(k-(nz-1)/2)*d;const o=f(x,z,i,k);if(o)l.push(o)}return l};
+const baseSlab=(y,h,c='#f6c9d2')=>mesh(new T.BoxGeometry(W,h,D),mat(c,'wet'),V(0,y-h/2,0));
+// ---- epithelium: one builder for all seven --------------------------------------------------
+function epi3(o){const ps=[],ticks=[];
+ const cw=o.cw,ch=o.ch,y0=-.35;                       // cell width, cell height, floor of the sheet
+ const nx=Math.round(W/cw)-1,nz=Math.round(D/cw)-1;
+ const cellM=mat(o.col||'#f0a9b7','wet',{roughness:.34}),nucM=mat('#6b3a8f');
+ const rows=o.rows||[[0,ch,1]];                        // [index, height, nucleus scale] bottom to top
+ const cg=part(0,V(-W*.3,y0+ch*rows.length*.6,D/2)),ng=part(1,V(W*.22,y0+ch*.6,D/2));
+ let yy=y0;const cells=[],nus=[];
+ rows.forEach(([ri,h,ns],r)=>{const ww=cw*(o.spread?1+r*o.spread:1);
+  const list=gridList(Math.max(2,Math.round(W/ww)-1),Math.max(2,Math.round(D/ww)-1),ww,ww,(x,z)=>({p:[x+rr(-.01,.01),yy+h/2,z+rr(-.01,.01)],s:[ww*.46,h*.46,ww*.46]}));
+  cells.push(...list);
+  for(const c of list)if(ns>0)nus.push({p:[c.p[0],yy+h*(o.nlow&&r===0?.3:.5),c.p[2]],s:[ww*.2,h*.3*ns,ww*.2]});
+  yy+=h});
+ cg.add(inst(boxGeo(1,1,1,.26),cellM,cells));ng.add(inst(new T.SphereGeometry(1,14,10),nucM,nus));ps.push(cg,ng);
+ if(o.dome){const g=part(ps.length,V(0,yy+.16,D/2)),dm=mat('#e58ba0','wet');
+  g.add(inst(new T.SphereGeometry(1,18,14),dm,gridList(5,3,.52,.52,(x,z)=>({p:[x,yy+.02,z],s:[.26,.2,.26]}))));ps.push(g)}
+ if(o.cilia){const g=part(ps.length,V(-W*.2,yy+.3,D/2)),cm=mat('#ffd9e2','wet');const l=[];
+  for(let i=0;i<70;i++)l.push({p:[rr(-W/2+.1,W/2-.1),yy+.11,rr(-D/2+.1,D/2-.1)],s:[.012,.1,.012],r:[rr(-.3,.3),0,rr(-.3,.3)]});
+  const I=inst(new T.CylinderGeometry(1,.7,2,6),cm,l);g.add(I);ticks.push(t=>reset(I,(q,i)=>({...q,r:[Math.sin(t*3+i)*.34,0,Math.cos(t*2.3+i)*.2]})));ps.push(g)}
+ if(o.brush){const g=part(ps.length,V(-W*.2,yy+.2,D/2)),bm=mat('#e07d93','wet');
+  g.add(inst(new T.CylinderGeometry(1,1,2,6),bm,gridList(26,18,.1,.095,(x,z)=>({p:[x,yy+.05,z],s:[.016,.05,.016]}))));ps.push(g)}
+ if(o.keratin){const g=part(ps.length,V(W*.18,yy+.14,D/2));
+  for(let k=0;k<3;k++)g.add(mesh(new T.BoxGeometry(W*.99,.05,D*.99),mat('#f0d2b4','flat'),V(0,yy-.035+k*.055,0)));ps.push(g)}
+ if(o.goblet){const g=part(ps.length,V(W*.3,y0+ch*.7,D/2)),gm=mat('#dceefb','wet',{clearcoat:.8});
+  g.add(inst(new T.SphereGeometry(1,16,12),gm,[[-.8,.2],[.1,-.4],[.75,.35]].map(([x,z])=>({p:[x,y0+ch*.62,z],s:[cw*.42,ch*.34,cw*.42]}))));ps.push(g)}
+ const bm=part(ps.length,V(0,y0-.03,D/2));bm.add(mesh(new T.BoxGeometry(W,.06,D),mat('#e6c9a0','flat'),V(0,y0-.03,0)));ps.push(bm);
+ const ct=part(ps.length,V(W*.3,y0-.3,D/2));ct.add(baseSlab(y0-.06,.5));
+ {const l=[];for(let i=0;i<9;i++)l.push({p:[rr(-1.1,1.1),rr(y0-.5,y0-.12),rr(-.7,.7)],s:[.09,.03,.09],r:[0,rr(0,3),rr(-.4,.4)]});
+  ct.add(inst(new T.SphereGeometry(1,12,8),mat('#6b3a8f'),l))}
+ ps.push(ct);
+ return{parts:ps,ticks,dir:[.5,.42,1],near:.42}}
+// ---- connective tissue ------------------------------------------------------------------------
+function fibreBlock({col='#f3b9c6',n=26,r=.035,parallel=true,second=null,cells='#6b3a8f',cellS=[.1,.028,.045],nc=22}){
+ const ps=[];const g0=part(0,V(-W*.28,.28,D/2)),m=mat(col,'wet');
+ for(let i=0;i<n;i++){const y=rr(-.55,.55),z=rr(-D/2+.12,D/2-.12),a=parallel?rr(-.1,.1):rr(-1.4,1.4),pts=[];
+  for(let k=0;k<=8;k++){const u=k/8-.5;pts.push(V(u*W*.98*Math.cos(a)+rr(-.02,.02),y+Math.sin(u*6+i)*.05,z+u*W*.8*Math.sin(a)))}
+  g0.add(tube(pts,r*(.7+rnd()*.7),m,30,8))}
+ ps.push(g0);
+ if(second){const g=part(1,V(W*.26,-.3,D/2)),m2=mat(second.col,'nerve');
+  for(let i=0;i<second.n;i++){const y=rr(-.6,.6),z=rr(-D/2+.1,D/2-.1),pts=[];
+   for(let k=0;k<=10;k++){const u=k/10-.5;pts.push(V(u*W*.98,y+Math.sin(u*11+i*2)*.13,z+Math.cos(u*7+i)*.1))}
+   g.add(tube(pts,second.r||.012,m2,36,6))}
+  ps.push(g)}
+ const gc=part(ps.length,V(0,.1,D/2)),mc=mat(cells);
+ gc.add(inst(new T.SphereGeometry(1,14,10),mc,Array.from({length:nc},()=>({p:[rr(-1.15,1.15),rr(-.6,.6),rr(-.7,.7)],s:cellS,r:[0,rr(-.4,.4),rr(-.3,.3)]}))));
+ ps.push(gc);
+ return{parts:ps,ticks:[],dir:[.45,.35,1],near:.4}}
+function fat3(){const ps=[],g=part(0,V(-W*.26,.3,D/2)),m=clear('#ffe9a8',.55,{roughness:.2,clearcoat:.9}),nm=mat('#6b3a8f'),wm=mat('#f0b6c4','wet');
+ const cells=gridList(5,3,.56,.56,(x,z)=>({p:[x+rr(-.05,.05),rr(-.3,.3),z+rr(-.05,.05)],s:.26+rnd()*.05}));
+ g.add(inst(new T.SphereGeometry(1,20,16),m,cells));ps.push(g);
+ const gn=part(1,V(W*.24,-.2,D/2));
+ gn.add(inst(new T.SphereGeometry(1,12,10),nm,cells.map(c=>{const a=rnd()*TAU,r=(c.s||.26)*.93;return{p:[c.p[0]+Math.cos(a)*r,c.p[1]+Math.sin(a)*r*.6,c.p[2]+.04],s:[.06,.035,.06]}})));ps.push(gn);
+ const gw=part(2,V(0,.55,D/2));
+ for(let i=0;i<14;i++){const y=rr(-.5,.5),z=rr(-.7,.7),pts=[];for(let k=0;k<=8;k++){const u=k/8-.5;pts.push(V(u*W*.95,y+Math.sin(u*9+i)*.12,z+Math.cos(u*6+i)*.12))}gw.add(tube(pts,.014,wm,28,6))}
+ ps.push(gw);
+ return{parts:ps,ticks:[],dir:[.4,.3,1],near:.42}}
+function cart3(kind){const ps=[],mx=clear(kind==='fib'?'#f0b9c4':'#c6cbe8',kind==='fib'?.4:.34,{roughness:.12,clearcoat:1});
+ const g=part(0,V(-W*.3,.42,D/2));g.add(mesh(new T.BoxGeometry(W,1.2,D),mx));ps.push(g);
+ const lac=gridList(5,3,.52,.5,(x,z)=>({p:[x+rr(-.05,.05),rr(-.42,.42),z+rr(-.05,.05)]}));
+ const gl=part(1,V(W*.26,-.1,D/2)),lm=clear('#ffffff',.5);
+ gl.add(inst(new T.SphereGeometry(1,16,12),lm,lac.map(c=>({p:c.p,s:[.16,.12,.14]}))));ps.push(gl);
+ const gc=part(2,V(0,.1,D/2)),cm=mat('#8a4fb0','wet');
+ gc.add(inst(new T.SphereGeometry(1,16,12),cm,lac.flatMap(c=>rnd()>.5?[{p:[c.p[0]-.06,c.p[1],c.p[2]],s:.085}, {p:[c.p[0]+.06,c.p[1],c.p[2]],s:.085}]:[{p:c.p,s:.105}])));ps.push(gc);
+ if(kind==='ela'){const ge=part(3,V(-W*.2,-.45,D/2)),em=mat('#6b4a90','nerve');
+  for(let i=0;i<26;i++){const pts=[];const x0=rr(-1.1,1.1),y0=rr(-.5,.5),z0=rr(-.6,.6);
+   for(let k=0;k<=6;k++){const u=k/6;pts.push(V(x0+Math.sin(u*7+i)*.22,y0+u*.3-.15,z0+Math.cos(u*6+i)*.14))}
+   ge.add(tube(pts,.012,em,22,6))}
+  ps.push(ge)}
+ if(kind==='fib'){const gf=part(3,V(-W*.2,-.5,D/2)),fm=mat('#eb9fae','wet');
+  for(let i=0;i<16;i++){const y=rr(-.55,.55),z=rr(-.7,.7),pts=[];for(let k=0;k<=8;k++){const u=k/8-.5;pts.push(V(u*W*.97,y+Math.sin(u*5+i)*.04,z))}gf.add(tube(pts,.042,fm,26,8))}
+  ps.push(gf)}
+ return{parts:ps,ticks:[],dir:[.42,.34,1],near:.42}}
+function bone3(){const ps=[],ticks=[];
+ const ringM=mat('#e8d3ae','flat'),ringM2=mat('#d8bd8e','flat'),canM=mat('#8a5a44','wet'),lacM=mat('#5a4024'),vesM=mat('#c0392b','wet');
+ const g=part(0,V(-W*.3,.5,D/2));
+ for(let k=1;k<=4;k++){const r=.17+k*.17;
+  g.add(mesh(new T.CylinderGeometry(r,r,D*1.05,46,1,true),k%2?ringM:ringM2))}
+ g.children.forEach(c=>c.rotation.x=Math.PI/2);ps.push(g);
+ const gc=part(1,V(W*.08,0,D/2));const can=mesh(new T.CylinderGeometry(.13,.13,D*1.06,24),canM);can.rotation.x=Math.PI/2;gc.add(can);
+ const ves=mesh(new T.CylinderGeometry(.06,.06,D*1.04,16),vesM);ves.rotation.x=Math.PI/2;gc.add(ves);ps.push(gc);
+ const gl=part(2,V(-W*.1,-.55,D/2)),l=[];
+ for(let k=1;k<=4;k++){const r=.17+k*.17,n=5+k*2;for(let i=0;i<n;i++){const a=i/n*TAU+k;for(const z of[-.42,0,.42])l.push({p:[Math.cos(a)*r,Math.sin(a)*r,z+rr(-.08,.08)],s:[.055,.022,.03],r:[0,0,a]})}}
+ gl.add(inst(new T.SphereGeometry(1,10,8),lacM,l));ps.push(gl);
+ const go=part(3,V(W*.34,.3,D/2));
+ for(const[cx,cy] of [[.96,.42],[-.95,-.5]]){for(let k=1;k<=3;k++){const r=.13+k*.14,c=mesh(new T.CylinderGeometry(r,r,D*1.02,36,1,true),k%2?ringM:ringM2);c.rotation.x=Math.PI/2;c.position.set(cx,cy,0);go.add(c)}
+  const c2=mesh(new T.CylinderGeometry(.1,.1,D*1.03,18),canM);c2.rotation.x=Math.PI/2;c2.position.set(cx,cy,0);go.add(c2)}
+ ps.push(go);
+ return{parts:ps,ticks,dir:[.18,.14,1],near:.5}}
+function blood3(){const ps=[],ticks=[];
+ const pl=part(0,V(-W*.3,.52,D/2));pl.add(mesh(new T.BoxGeometry(W,1.2,D),clear('#ffe2e8',.17)));ps.push(pl);
+ const gr=part(1,V(W*.22,-.1,D/2)),rm=mat('#cf4a5f','wet',{clearcoat:.5});
+ const list=Array.from({length:34},()=>({p:[rr(-1.1,1.1),rr(-.5,.5),rr(-.65,.65)],s:.19+rnd()*.03,r:[rr(0,3),rr(0,3),rr(0,3)]}));
+ const I=inst(rbc(),rm,list);gr.add(I);ps.push(gr);
+ ticks.push(t=>reset(I,(q,i)=>({...q,p:[q.p[0]+Math.sin(t*.6+i)*.02,q.p[1]+Math.cos(t*.5+i)*.02,q.p[2]],r:[q.r[0]+t*.1,q.r[1],q.r[2]]})));
+ const gw=part(2,V(-W*.16,-.5,D/2)),wm=clear('#efe3f5',.78),nm=mat('#5e3287');
+ for(const[x,y,z,kind] of [[-.62,.26,.2,'neut'],[.5,-.3,-.1,'lymph'],[.05,.45,-.4,'mono']]){
+  gw.add(ball(.26,wm,x,y,z));
+  if(kind==='neut')for(let k=0;k<4;k++){const a=k/4*TAU;gw.add(ball(.085,nm,x+Math.cos(a)*.1,y+Math.sin(a)*.1,z))}
+  else if(kind==='lymph')gw.add(ball(.19,nm,x,y,z));
+  else{gw.add(ball(.17,nm,x,y,z));gw.add(ball(.1,wm,x+.12,y+.1,z+.08))}}
+ ps.push(gw);
+ const gp=part(3,V(W*.3,.42,D/2)),pm=mat('#9a68ad');
+ gp.add(inst(new T.SphereGeometry(1,8,6),pm,Array.from({length:16},()=>({p:[rr(-1.1,1.1),rr(-.5,.5),rr(-.6,.6)],s:[.05,.028,.045],r:[rr(0,3),rr(0,3),0]}))));ps.push(gp);
+ return{parts:ps,ticks,dir:[.3,.25,1],near:.42}}
+function muscle3(kind){const ps=[],ticks=[];
+ const tx=stripeTex(kind==='smooth'?'#eda7b4':'#e98ea2','#f6ced6','#a83a52');
+ const mm=kind==='smooth'?mat('#eda7b4','muscle'):new T.MeshStandardMaterial({map:tx,roughness:.5});
+ if(kind!=='smooth')bag.push(mm);
+ const g=part(0,V(-W*.3,.42,D/2)),nucM=mat('#5e3287');
+ const nus=[];
+ if(kind==='skeletal'){const rows=[[-.42,-.4],[-.1,.1],[.3,-.3],[.52,.42],[-.46,.5],[.14,-.62]];
+  for(const[y,z] of rows){const c=mesh(new T.CylinderGeometry(.17,.17,W*.98,22),mm,V(0,y,z));c.rotation.z=Math.PI/2;g.add(c);
+   for(let k=0;k<4;k++)nus.push({p:[-1+k*.62+rr(-.1,.1),y+.16,z+.04],s:[.1,.03,.055]})}}
+ else if(kind==='cardiac'){const rows=[[-.4,-.4],[-.05,.15],[.35,-.2],[.52,.45],[-.5,.5]];
+  for(const[y,z] of rows){const c=mesh(new T.CylinderGeometry(.16,.16,W*.98,20),mm,V(0,y,z));c.rotation.z=Math.PI/2;g.add(c);
+   const b=mesh(new T.CylinderGeometry(.1,.12,.5,14),mm,V(rr(-.7,.7),y+.2,z));b.rotation.z=Math.PI/3.2;g.add(b);
+   nus.push({p:[rr(-.9,-.2),y,z+.05],s:[.1,.07,.07]},{p:[rr(.2,.9),y,z+.05],s:[.1,.07,.07]})}}
+ else{const sp=new T.SphereGeometry(1,18,12);
+  g.add(inst(sp,mm,gridList(7,5,.38,.36,(x,z)=>({p:[x+rr(-.03,.03),rr(-.45,.45),z],s:[.22,.1,.1],r:[0,0,rr(-.14,.14)]}))));
+  for(let i=0;i<22;i++)nus.push({p:[rr(-1,1),rr(-.5,.5),rr(-.6,.6)],s:[.07,.03,.03]})}
+ ps.push(g);
+ const gn=part(1,V(W*.26,-.3,D/2));gn.add(inst(new T.SphereGeometry(1,12,10),nucM,nus));ps.push(gn);
+ if(kind==='cardiac'){const gd=part(2,V(0,.62,D/2)),dm=mat('#8a2b46','flat');
+  const l=[];for(const x of[-.75,-.1,.6])for(const[y,z] of [[-.4,-.4],[-.05,.15],[.35,-.2],[.52,.45],[-.5,.5]])l.push({p:[x+rr(-.1,.1),y,z],s:[.02,.19,.19]});
+  gd.add(inst(new T.BoxGeometry(1,1,1),dm,l));ps.push(gd)}
+ return{parts:ps,ticks,dir:kind==='smooth'?[.4,.3,1]:[.3,.28,1],near:.42}}
+function nerve3(){const ps=[],ticks=[];
+ const s=mat('#d4aee0','nerve'),my=mat('#f7efdc','nerve'),nu=mat('#4a2c6b'),as=mat('#8fc3d2','nerve');
+ const g=part(0,V(-W*.3,.5,D/2));neuron(g,s,my,nu,ticks,1);ps.push(g);
+ const gn=part(1,V(-.3,-.1,D/2));gn.add(ball(.085,nu,-.59,.07,.14));ps.push(gn);
+ const gg=part(2,V(W*.3,-.45,D/2));
+ for(const[x,y] of [[.3,.45],[.8,-.4],[-.2,-.55],[1,.3]]){gg.add(ball(.085,as,x,y,-.2));
+  for(let k=0;k<7;k++){const a=k/7*TAU;gg.add(rod(V(x,y,-.2),V(x+Math.cos(a)*.24,y+Math.sin(a)*.24,-.2+rr(-.1,.1)),.012,as))}}
+ ps.push(gg);
+ return{parts:ps,ticks,dir:[.2,.2,1],near:.45}}
+Object.assign(B,{
+ ts_squamous:()=>epi3({cw:.42,ch:.1,col:'#f3b9c6'}),
+ ts_cuboid:()=>epi3({cw:.3,ch:.28}),
+ ts_column:()=>epi3({cw:.26,ch:.6,nlow:1,brush:1,goblet:1}),
+ ts_pseudo:()=>epi3({cw:.24,ch:.62,nlow:1,cilia:1,goblet:1}),
+ ts_stratsq:()=>epi3({cw:.26,ch:.2,rows:[[0,.24,1],[1,.2,1],[2,.16,.8],[3,.12,.6],[4,.09,.5]],spread:.12}),
+ ts_keratin:()=>epi3({cw:.26,ch:.2,rows:[[0,.24,1],[1,.2,1],[2,.16,.8],[3,.12,.5],[4,.09,0]],spread:.12,keratin:1}),
+ ts_transit:()=>epi3({cw:.28,ch:.24,rows:[[0,.26,1],[1,.22,1]],dome:1}),
+ ts_areolar:()=>fibreBlock({n:22,r:.03,parallel:false,second:{col:'#6b4a90',n:16,r:.011},nc:20}),
+ ts_adipose:fat3,
+ ts_densereg:()=>fibreBlock({n:30,r:.05,parallel:true,nc:26,cellS:[.11,.02,.035]}),
+ ts_denseirr:()=>fibreBlock({n:34,r:.045,parallel:false,nc:22}),
+ ts_reticular:()=>fibreBlock({col:'#8a6a9a',n:40,r:.013,parallel:false,cells:'#5e3287',cellS:[.07,.07,.07],nc:34}),
+ ts_hyaline:()=>cart3('hya'),ts_elastic:()=>cart3('ela'),ts_fibrocart:()=>cart3('fib'),
+ ts_bone:bone3,ts_blood:blood3,
+ ts_skeletal:()=>muscle3('skeletal'),ts_cardiac:()=>muscle3('cardiac'),ts_smooth:()=>muscle3('smooth'),
+ ts_nervous:nerve3});
+Object.assign(MICRO,{ts_squamous:4,ts_cuboid:4,ts_column:6,ts_pseudo:6,ts_stratsq:4,ts_keratin:5,ts_transit:5,
+ ts_areolar:3,ts_adipose:3,ts_densereg:2,ts_denseirr:2,ts_reticular:2,
+ ts_hyaline:3,ts_elastic:4,ts_fibrocart:4,ts_bone:4,ts_blood:4,
+ ts_skeletal:2,ts_cardiac:3,ts_smooth:2,ts_nervous:3});

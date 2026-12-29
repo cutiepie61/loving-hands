@@ -224,3 +224,29 @@ export const TQ=[
  'Connective tissue is defined by cells scattered in a matrix. In blood that matrix is a liquid.','Mô liên kết được định nghĩa bằng tế bào rải trong chất nền. Ở máu, chất nền đó là chất lỏng.',
  [['Colour has nothing to do with the group.','Màu sắc không liên quan tới việc phân nhóm.'],['Movement is not what defines the group either.','Chuyển động cũng không phải tiêu chí phân nhóm.']]]];
 TQ.forEach((q,i)=>{q.key='tq'+i;q.wk='-';const w=[...q[6]];q.wy=q[2].map((_,j)=>j===q[3]?null:w.shift())});
+// ---- names of the numbered parts of each 3D model (same order as the builder) ----------------
+const N=(e,v,ne,nv)=>({e,v,ne,nv});
+const CELLS=N('Cells','Tế bào'),NUC=N('Nuclei','Nhân'),BM=N('Basement membrane','Màng đáy','The thin mat every epithelium is glued to.','Tấm mỏng mà mọi biểu mô đều dán lên.'),
+ CT=N('Connective tissue under it','Mô liên kết bên dưới','It brings the blood: epithelium has no vessels of its own.','Nó mang máu tới: biểu mô không có mạch riêng.');
+export const T3={
+ ts_squamous:[N('Flat cells, one layer','Tế bào dẹt, một lớp'),NUC,BM,CT],
+ ts_cuboid:[N('Cube-shaped cells','Tế bào hình khối'),N('Round central nuclei','Nhân tròn ở giữa'),BM,CT],
+ ts_column:[N('Tall cells','Tế bào cao'),N('Nuclei near the base','Nhân nằm gần đáy'),N('Brush border','Bờ bàn chải','Microvilli: more surface for taking food in.','Vi nhung mao: tăng diện tích để hấp thu.'),N('Goblet cells','Tế bào hình đài'),BM,CT],
+ ts_pseudo:[N('Cells of different heights','Tế bào cao thấp khác nhau'),N('Nuclei at several levels','Nhân ở nhiều tầng'),N('Cilia','Lông chuyển','They beat together and sweep mucus up to the throat.','Chúng đập nhịp nhàng, quét chất nhầy lên họng.'),N('Goblet cells','Tế bào hình đài'),BM,CT],
+ ts_stratsq:[N('Layer on layer of cells','Lớp này chồng lớp kia'),NUC,BM,CT],
+ ts_keratin:[N('Layer on layer of cells','Lớp này chồng lớp kia'),NUC,N('Dead keratin roof','Mái keratin đã chết','No nuclei left up here: this is the waterproof part.','Trên này không còn nhân: đây là phần chống thấm.'),BM,CT],
+ ts_transit:[N('Cells that change shape','Tế bào đổi hình'),NUC,N('Dome cells on top','Tế bào vòm ở trên','They flatten out as the bladder fills.','Chúng dẹt ra khi bàng quang đầy.'),BM,CT],
+ ts_areolar:[N('Collagen fibres','Sợi collagen'),N('Elastic fibres','Sợi đàn hồi'),N('Fibroblasts and immune cells','Nguyên bào sợi và tế bào miễn dịch')],
+ ts_adipose:[N('Fat drops','Giọt mỡ'),N('Nuclei pushed to the rim','Nhân bị ép ra mép'),N('Thin fibres between the cells','Sợi mảnh giữa các tế bào')],
+ ts_densereg:[N('Parallel collagen bundles','Bó collagen song song'),N('Fibroblast nuclei in rows','Nhân nguyên bào sợi xếp hàng')],
+ ts_denseirr:[N('Collagen bundles in every direction','Bó collagen đủ mọi hướng'),N('Fibroblast nuclei','Nhân nguyên bào sợi')],
+ ts_reticular:[N('The reticular net','Lưới sợi'),N('Lymphocytes in the holes','Lympho bào trong mắt lưới')],
+ ts_hyaline:[N('Glassy matrix','Nền như kính'),N('Lacunae (little caves)','Hốc nhỏ'),N('Chondrocytes','Tế bào sụn')],
+ ts_elastic:[N('Matrix','Nền sụn'),N('Lacunae','Hốc nhỏ'),N('Chondrocytes','Tế bào sụn'),N('Elastic fibres','Sợi đàn hồi')],
+ ts_fibrocart:[N('Matrix','Nền sụn'),N('Lacunae','Hốc nhỏ'),N('Chondrocytes in rows','Tế bào sụn xếp hàng'),N('Thick collagen bundles','Bó collagen dày')],
+ ts_bone:[N('Rings of bone (lamellae)','Các vòng xương'),N('Central canal with its vessel','Ống trung tâm và mạch máu'),N('Bone cells in lacunae','Tế bào xương trong hốc'),N('The osteons next door','Các osteon bên cạnh')],
+ ts_blood:[N('Plasma','Huyết tương'),N('Red cells','Hồng cầu'),N('White cells','Bạch cầu'),N('Platelets','Tiểu cầu')],
+ ts_skeletal:[N('Long unbranched fibres','Sợi dài không chia nhánh'),N('Many nuclei at the edge','Nhiều nhân ở sát rìa')],
+ ts_cardiac:[N('Branching fibres','Sợi chia nhánh'),N('One nucleus in the middle','Một nhân ở giữa'),N('Intercalated discs','Đĩa nối')],
+ ts_smooth:[N('Spindle cells','Tế bào hình thoi'),N('One central nucleus each','Mỗi tế bào một nhân ở giữa')],
+ ts_nervous:[N('The neuron and its arms','Nơ-ron và các nhánh'),N('Nucleus','Nhân'),N('Glial cells','Tế bào thần kinh đệm')]};

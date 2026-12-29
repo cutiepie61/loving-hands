@@ -1,8 +1,8 @@
 // Guide blocks, function maps and cheat-sheet pages.
 import {$,$$,S,esc,same,t,bi,nm,ico,spk,say,save,card,shuf,pickN,fmt} from './core.js';
-import {MAPS} from './maps.js';import {SHEETS,SGROUP,sheetQ} from './data-sheets.js';import {GUIDES,layersOf} from './data-guides.js';import {setNames} from './micro.js';import {PROC} from './data-process.js';import './proc3d.js';
+import {MAPS} from './maps.js';import {SHEETS,SGROUP,sheetQ} from './data-sheets.js';import {GUIDES,layersOf} from './data-guides.js';import {T3} from './data-tissue.js';import {setNames} from './micro.js';import {PROC} from './data-process.js';import './proc3d.js';
 import {padHTML,wirePads} from './draw.js';import {run,qBody} from './quiz.js';import {tile,floor,step,art,shade} from './iso.js';import {viewerHTML,watchViewers,stopViewer,openViewer,OVT,PAL} from './viewer.js';
-export {PAL,stopViewer};setNames(k=>PROC.find(p=>p.id===k)?.parts||layersOf(k).a);
+export {PAL,stopViewer};setNames(k=>PROC.find(p=>p.id===k)?.parts||T3[k]||layersOf(k).a);
 const RAMP=['#e2406c','#d04a84','#b65598','#9760a6','#7169ad','#4a6fa8'];
 const ramp=(i,n)=>RAMP[n<2?0:Math.round(i*(RAMP.length-1)/(Math.max(n,5)-1))%RAMP.length];
 export const MAPT={brain:'Brain lobes|Các thùy não',brainin:'Deep inside the brain|Sâu bên trong não',heart:'Heart from the front|Tim nhìn từ trước',valves:'Four heart valves|Bốn van tim',lungs:'Airway and lungs|Đường thở và phổi',gut:'Digestive tract|Ống tiêu hóa',liver:'Liver and its neighbors|Gan và các cơ quan kế bên',urinary:'Urinary system|Hệ tiết niệu',glands:'Hormone glands|Các tuyến nội tiết',immune:'Immune organs|Cơ quan miễn dịch',eye:'Eye, cut open|Mắt cắt đôi',skull:'Skull bones|Xương sọ',ribs:'Chest bones|Xương lồng ngực',spine:'Spine|Cột sống',armb:'Arm bones|Xương tay',wrist:'Eight wrist bones|Tám xương cổ tay',legb:'Leg bones|Xương chân',foot:'Foot bones|Xương bàn chân',face:'Face muscles|Cơ mặt',musf:'Front muscles|Cơ phía trước',musb:'Back muscles|Cơ phía sau',arteries:'Main arteries|Động mạch chính',veins:'Main veins|Tĩnh mạch chính',female:'Female organs|Cơ quan sinh dục nữ',male:'Male organs|Cơ quan sinh dục nam'};
