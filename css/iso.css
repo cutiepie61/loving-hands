@@ -179,3 +179,23 @@ dialog[open]{box-shadow:8px 8px 0 #0005}
 @media(max-width:999px){.ecg.two .ec2{padding-bottom:88px}}
 @media(max-width:760px){.wrap{padding-bottom:86px}}
 @media(max-width:760px){.lab .side,.lab .lst,.lab .info,.wp,.les,.qz{padding-bottom:84px}}
+/* microscope slides */
+.slbox{display:flex;justify-content:center;padding:4px 0 2px}
+.slfld{line-height:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.slfld svg{max-width:100%;height:auto}
+.slbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:4px 14px 10px}
+.slnm{font:800 calc(17px*var(--z))/1.25 var(--head)}
+.slnm small{display:block;font:600 .8em/1.3 var(--body);color:var(--mute)}
+.slbar .row{display:flex;gap:6px}
+.slh{margin:22px 0 4px;border-left:8px solid var(--cherry);padding-left:10px}
+.slk{margin:0 0 14px;padding-left:22px}
+.slk li{margin:3px 0}
+.bcg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.bcc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.bcc>div:first-child{flex:none;line-height:0}
+.bcc dl{margin:6px 0 0}
+.bcc dt{font-size:max(13px,.8em);font-weight:800;color:var(--muted);margin-top:6px}
+.bcc dd{margin:0}
+.tisg .opt small{display:block;font-weight:600}
+.tis .chips .chip{display:block;text-align:left;padding:7px 12px}
+.tis .chips .chip small{display:block;font-weight:600}
