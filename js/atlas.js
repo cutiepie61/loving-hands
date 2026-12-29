@@ -39,7 +39,7 @@ export class Atlas{
  constructor(host,{onPick,onRegion,onProgress,lite}={}){
   Object.assign(this,{host,onPick,onRegion,onProgress});
   this.scene=new T.Scene();this.cam=new T.PerspectiveCamera(30,1,.01,30);
-  this.r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});this.r.setPixelRatio(Math.min(devicePixelRatio||1,lite?1.5:2));this.r.outputColorSpace=T.SRGBColorSpace;
+  this.r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});this.r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.35:lite?1.5:2));this.r.outputColorSpace=T.SRGBColorSpace;
   host.appendChild(this.r.domElement);this.r.domElement.style.touchAction='none';
   light(this.scene,this.r);
   this.ctl=new OrbitControls(this.cam,this.r.domElement);Object.assign(this.ctl,{enableDamping:true,dampingFactor:.12,minDistance:.08,maxDistance:7,rotateSpeed:.8});

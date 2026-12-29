@@ -90,10 +90,15 @@ export class Source{
 }
 // ---------------------------------------------------------------- paper
 const css=(n,el)=>getComputedStyle(el||document.documentElement).getPropertyValue(n).trim();
-export function sheet(cv,w,h){const r=Math.min(3,devicePixelRatio||1);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.width=w+'px';cv.style.height=h+'px'}const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return c}
+export function sheet(cv,w,h){const r=Math.min(innerWidth<760?2:3,devicePixelRatio||1);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.width=w+'px';cv.style.height=h+'px'}const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return c}
 const night=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 export const ink=()=>night()?{bg:'#1a1216',s:'#43262f',b:'#6d3a48',l:'#ffeef2',m:'#ff8aa6',x:'#ffd98a'}:{bg:'#fffaf8',s:'#f8dcdc',b:'#eeb1b4',l:'#2a1420',m:'#c9274f',x:'#8a4fb0'};
-export function grid(c,x,y,w,h,mm){const k=ink();c.fillStyle=k.bg;c.fillRect(x,y,w,h);c.lineWidth=.6;const L=(st,col,lw)=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();for(let a=0;a<=w+.1;a+=st){c.moveTo(x+a,y);c.lineTo(x+a,y+h)}for(let a=0;a<=h+.1;a+=st){c.moveTo(x,y+a);c.lineTo(x+w,y+a)}c.stroke()};if(mm>=2.4)L(mm,k.s,.6);L(mm*5,k.b,.8)}
+const GCACHE=new Map();
+export function grid(c,x,y,w,h,mm){const k=ink(),id=[Math.round(w),Math.round(h),mm.toFixed(2),k.bg].join('|');let g=GCACHE.get(id);
+ if(!g){const r=Math.min(2,devicePixelRatio||1);g=document.createElement('canvas');g.width=Math.max(1,Math.round(w*r));g.height=Math.max(1,Math.round(h*r));const q=g.getContext('2d');q.setTransform(r,0,0,r,0,0);
+  q.fillStyle=k.bg;q.fillRect(0,0,w,h);const L=(st,col,lw)=>{q.strokeStyle=col;q.lineWidth=lw;q.beginPath();for(let a=0;a<=w+.1;a+=st){q.moveTo(a,0);q.lineTo(a,h)}for(let a=0;a<=h+.1;a+=st){q.moveTo(0,a);q.lineTo(w,a)}q.stroke()};
+  if(mm>=2.4)L(mm,k.s,.6);L(mm*5,k.b,.8);if(GCACHE.size>14)GCACHE.clear();GCACHE.set(id,g)}
+ c.drawImage(g,x,y,w,h)}
 // one lead between two times; mm is the size of a small box in pixels: 25 mm a second, 10 mm a millivolt
 export function trace(c,src,key,t0,t1,x,y,mm,{lw=1.7,col,skip=.002}={}){const k=ink();src.upto(t1+.6);const px=mm*25;c.strokeStyle=col||k.l;c.lineWidth=lw;c.lineJoin='round';c.beginPath();const dt=Math.max(skip,.5/px);for(let t=t0,f=1;t<=t1;t+=dt){const v=lead(src.cfg.swap&&SW[key]||key,src.vec(t))*(src.cfg.swap&&key==='I'?-1:1);const X=x+(t-t0)*px,Y=y-v*10*mm;f?(c.moveTo(X,Y),f=0):c.lineTo(X,Y)}c.stroke();
   c.lineWidth=1.6;c.strokeStyle=k.x;c.beginPath();for(const s of src.spikes(t0,t1)){const X=x+(s-t0)*px;c.moveTo(X,y+3*mm);c.lineTo(X,y-9*mm)}c.stroke()}
