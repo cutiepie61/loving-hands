@@ -250,3 +250,13 @@ export const T3={
  ts_cardiac:[N('Branching fibres','Sợi chia nhánh'),N('One nucleus in the middle','Một nhân ở giữa'),N('Intercalated discs','Đĩa nối')],
  ts_smooth:[N('Spindle cells','Tế bào hình thoi'),N('One central nucleus each','Mỗi tế bào một nhân ở giữa')],
  ts_nervous:[N('The neuron and its arms','Nơ-ron và các nhánh'),N('Nucleus','Nhân'),N('Glial cells','Tế bào thần kinh đệm')]};
+
+const CYT=N('Cytoplasm and membrane','Bào tương và màng');
+Object.assign(T3,{
+ bc_rbc:[N('A disc, thin in the middle','Đĩa lõm hai mặt','Biconcave: more surface for oxygen, and it bends to pass a capillary.','Lõm hai mặt: nhiều diện tích cho oxy, và uốn được để lách qua mao mạch.'),N('The pale dip, where there is no nucleus','Chỗ lõm nhạt, nơi không có nhân')],
+ bc_neut:[CYT,N('Nucleus in three to five lobes','Nhân chia 3 đến 5 múi'),N('Fine pale granules','Hạt nhỏ nhạt màu')],
+ bc_eos:[CYT,N('Nucleus in two lobes','Nhân hai múi'),N('Big orange granules','Hạt cam to')],
+ bc_baso:[CYT,N('Nucleus, often hidden','Nhân, thường bị che'),N('Dark granules full of histamine','Hạt sẫm đầy histamin')],
+ bc_lymph:[N('A thin rim of cytoplasm','Viền bào tương mỏng'),N('Big round nucleus','Nhân tròn to'),N('Few granules','Rất ít hạt')],
+ bc_mono:[CYT,N('Kidney-shaped nucleus','Nhân hình hạt đậu'),N('Fine grey granules','Hạt xám mịn')],
+ bc_plate:[N('Fragments, not whole cells','Mảnh vỡ, không phải tế bào nguyên'),N('Granules they pour out to start a plug','Hạt đổ ra để bắt đầu nút cầm máu')]});

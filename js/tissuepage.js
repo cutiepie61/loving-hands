@@ -9,7 +9,7 @@ const gname=g=>GRP.find(x=>x[0]===g);
 const prev=src=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
 export function stopTissue(){stopViewer()}
 export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
- let cur=S.tis||'squamous',zoom=1,labels=true,view=S.tisv||'3d';
+ let cur=S.tis||'squamous',zoom=1,labels=true,view=S.tisv||'3d',cell=S.tisb||'rbc';
  if(!byId(cur))cur='squamous';
  main.innerHTML=`<div class="wrap tis"><p class="bk"><a href="#lessons">← ${t('Lessons','Bài học')}</a></p>
   <div class="tistop"></div><div class="tisbody"></div></div>`;
@@ -46,13 +46,20 @@ export function tissuePage(main,ctx){(S.did??={}).slides=today();save();
    ${GRP.map(([g,e,v,de,dv])=>`<section class="nsec"><h2>${nm(e,v)}</h2><p class="small mute">${bi(de,dv)}</p>
     <div class="chips">${TIS.filter(x=>x.g===g).map(x=>`<button class="chip" data-s="${x.id}" aria-pressed="${cur===x.id}">${nm(...x.t)}</button>`).join('')}</div></section>`).join('')}</details>
   <h2 id="smear">${nm('A drop of blood, close up','Một giọt máu nhìn gần')}</h2>
-  <p>${bi('These are the cells counted in a CBC. A smear is one drop spread thin on a glass slide and stained.','Đây là những tế bào được đếm trong công thức máu. Lam máu là một giọt trải mỏng trên lam kính rồi nhuộm.')}</p>
-  <div class="bcg">${BLOOD.map(b=>`<article class="bcc"><div>${cellPic(b.id,96)}</div><div><b>${nm(...b.t)}</b>
-   <span class="small mute">${bi(...b.p)}</span>
-   <dl><div><dt>${t('Looks like','Trông như')}</dt><dd>${bi(...b.n)}</dd></div>
-   <div><dt>${t('Job','Nhiệm vụ')}</dt><dd>${bi(...b.j)}</dd></div>
-   <div><dt>${t('In the ward','Trên lâm sàng')}</dt><dd>${bi(...b.b)}</dd></div></dl></div></article>`).join('')}</div>
+  <p>${bi('These are the cells counted in a CBC. Pick one to turn it in 3D.','Đây là những tế bào được đếm trong công thức máu. Chọn một loại để xoay nó trong không gian 3D.')}</p>
+  <div class="bcpick">${BLOOD.map(b=>`<button class="bcb" data-b="${b.id}" aria-pressed="${cell===b.id}">${cellPic(b.id,56)}<span>${nm(...b.t)}</span></button>`).join('')}</div>
+  <div class="bcview"></div>
   <p class="small mute">${bi('The 3D blocks and the slides here are both built in code to show the pattern, not photographs of real tissue, and the numbers are usual adult ranges that each laboratory sets for itself.','Khối 3D và các tiêu bản ở đây đều dựng bằng mã để cho thấy kiểu hình, không phải ảnh chụp mô thật, và các con số là khoảng thường gặp ở người lớn mà mỗi phòng xét nghiệm tự quy định.')}</p>`;
+  const bv=$('.bcview',body),drawCell=()=>{const b=BLOOD.find(x=>x.id===cell)||BLOOD[0];
+   bv.innerHTML=`<div class="bc3">${viewerHTML('micro','bc_'+b.id,prev(cellPic(b.id,240)),t(...b.t))}</div>
+    <div class="bcx"><h3>${nm(...b.t)}<small class="mute"> ${t(...b.p)}</small></h3>
+     <dl class="nlist"><div><dt>${t('Looks like','Trông như')}</dt><dd>${bi(...b.n)}</dd></div>
+     <div><dt>${t('Job','Nhiệm vụ')}</dt><dd>${bi(...b.j)}</dd></div>
+     <div><dt>${t('In the ward','Trên lâm sàng')}</dt><dd>${bi(...b.b)}</dd></div></dl></div>`;
+   watchViewers(main)};
+  $$('[data-b]',body).forEach(b=>b.onclick=()=>{cell=b.dataset.b;S.tisb=cell;save();
+   $$('[data-b]',body).forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===cell));drawCell()});
+  drawCell();
   $$('[data-s]',body).forEach(b=>b.onclick=()=>{cur=b.dataset.s;S.tis=cur;save();head();draw();watchViewers(main);top.scrollIntoView({block:'start'})});
   $('[data-q]',body).onclick=()=>ctx.quiz(()=>TQ.map(qLes),['Under the microscope','Dưới kính hiển vi'],'slides');
   $('[data-game]',body).onclick=()=>game(main,ctx)};

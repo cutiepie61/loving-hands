@@ -368,3 +368,40 @@ Object.assign(MICRO,{ts_squamous:4,ts_cuboid:4,ts_column:6,ts_pseudo:6,ts_strats
  ts_areolar:3,ts_adipose:3,ts_densereg:2,ts_denseirr:2,ts_reticular:2,
  ts_hyaline:3,ts_elastic:4,ts_fibrocart:4,ts_bone:4,ts_blood:4,
  ts_skeletal:2,ts_cardiac:3,ts_smooth:2,ts_nervous:3});
+
+// ---- the cells of a blood smear, one cell each, big ------------------------------------------
+const bcGrains=(g,n,r,col,sz)=>{const l=[];for(let i=0;i<n;i++){const a=rnd()*TAU,b=Math.acos(rr(-1,1)),d=Math.cbrt(rnd())*r;
+ l.push({p:[Math.sin(b)*Math.cos(a)*d,Math.cos(b)*d,Math.sin(b)*Math.sin(a)*d],s:sz*(.7+rnd()*.6)})}
+ g.add(inst(new T.SphereGeometry(1,10,8),mat(col,'wet'),l))};
+const lobe=(g,m,pts,r)=>{pts.forEach((p,i)=>{g.add(ball(r,m,...p));if(i)g.add(rod(V(...pts[i-1]),V(...p),r*.3,m))})};
+function bcell(kind){const ps=[],ticks=[];
+ const cyM=clear(kind==='rbc'?'#d2485d':kind==='lymph'?'#cfe2f6':kind==='mono'?'#dde3f0':'#f3e6f6',kind==='rbc'?.95:.42,{roughness:.25,clearcoat:.8});
+ const nuM=mat('#5e3287'),nu2=mat('#3b2152');
+ if(kind==='rbc'){const g=part(0,V(0,.9,.6));const geo=rbc();const m=mesh(geo,mat('#d2485d','wet',{clearcoat:.6}));m.scale.setScalar(1.5);g.add(m);ps.push(g);
+  const g2=part(1,V(.1,-.75,.7));const dip=mesh(new T.CircleGeometry(.42,30),mat('#f0a8b2','wet'));dip.position.set(0,.001,0);dip.rotation.x=-Math.PI/2;g2.add(dip);
+  const dip2=dip.clone();dip2.position.y=-.001;dip2.rotation.x=Math.PI/2;g2.add(dip2);ps.push(g2);
+  return{parts:ps,ticks,dir:[.3,.7,1],near:.5}}
+ if(kind==='plate'){const g=part(0,V(0,.7,.6)),m=mat('#9a68ad','wet');
+  for(let i=0;i<6;i++){const a=i/6*TAU,d=.34;const b=ball(.2+rnd()*.08,m,Math.cos(a)*d+rr(-.1,.1),rr(-.12,.12),Math.sin(a)*d+rr(-.1,.1));b.scale.set(1,.5,1);g.add(b)}
+  ps.push(g);const g2=part(1,V(.6,-.55,.5));bcGrains(g2,16,.5,'#5e3287',.055);ps.push(g2);
+  return{parts:ps,ticks,dir:[.25,.6,1],near:.55}}
+ const g=part(0,V(-.95,.75,.5));g.add(ball(1,cyM,0,0,0));ps.push(g);
+ const gn=part(1,V(.95,.55,.5));
+ if(kind==='neut')lobe(gn,nuM,[[-.42,.3,.1],[.05,.52,-.2],[.46,.05,.15],[.12,-.45,-.1]],.3);
+ else if(kind==='eos')lobe(gn,nuM,[[-.45,.25,.05],[.45,-.25,-.05]],.42);
+ else if(kind==='baso')lobe(gn,nuM,[[-.4,.2,.1],[.4,-.2,-.1]],.4);
+ else if(kind==='lymph')gn.add(ball(.78,nuM,0,0,0));
+ else{const arc=[];for(let i=0;i<9;i++){const a=(-.72+i*.18)*Math.PI;arc.push([Math.cos(a)*.46+.18,Math.sin(a)*.5,rr(-.04,.04)])}
+  arc.forEach((p,i)=>{gn.add(ball(.3,nuM,...p));if(i)gn.add(rod(V(...arc[i-1]),V(...p),.29,nuM))})}
+ ps.push(gn);
+ const gg=part(2,V(.2,-.95,.6));
+ if(kind==='neut')bcGrains(gg,120,.92,'#c9a0c4',.045);
+ else if(kind==='eos')bcGrains(gg,70,.92,'#e8743f',.1);
+ else if(kind==='baso')bcGrains(gg,80,.95,'#3b2152',.12);
+ else if(kind==='lymph')bcGrains(gg,18,.94,'#8fb8de',.04);
+ else bcGrains(gg,34,.95,'#b9c4da',.045);
+ ps.push(gg);
+ return{parts:ps,ticks,dir:[.35,.4,1],near:.5}}
+Object.assign(B,{bc_rbc:()=>bcell('rbc'),bc_neut:()=>bcell('neut'),bc_lymph:()=>bcell('lymph'),
+ bc_mono:()=>bcell('mono'),bc_eos:()=>bcell('eos'),bc_baso:()=>bcell('baso'),bc_plate:()=>bcell('plate')});
+Object.assign(MICRO,{bc_rbc:2,bc_neut:3,bc_lymph:3,bc_mono:3,bc_eos:3,bc_baso:3,bc_plate:2});
