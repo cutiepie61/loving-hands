@@ -264,3 +264,6 @@ main{scroll-padding-bottom:90px}
 .jkl{font:700 max(16px,1.15em)/1.4 var(--head);margin:0}
 .jkv{margin:8px 0 0;font-size:max(13px,.95em);opacity:.85}
 .jk .spk{margin-top:10px}
+.offc .obar{height:14px;background:var(--dep);overflow:hidden;margin:10px 0 4px}
+.offc .obar i{display:block;height:100%;background:var(--cherry);transition:width .25s}
+.offc .zn{margin-bottom:12px}

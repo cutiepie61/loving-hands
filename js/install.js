@@ -22,7 +22,7 @@ export function installBox(compact){
    ['Choose "Add to Home screen" or "Install app".','Chọn "Add to Home screen" hoặc "Install app".'],
    ['Confirm. The icon appears with your apps.','Xác nhận. Biểu tượng sẽ nằm cùng với các app khác.']];
  return `<section class="card addc"><h3>${nm('Put it on your phone','Để trường lên màn hình điện thoại')}</h3>
- <p>${bi('It opens from its own icon, full screen, with no address bar. It still needs the internet.','Mở lên từ biểu tượng riêng, toàn màn hình, không có thanh địa chỉ. Vẫn cần mạng để dùng.')}</p>
+ <p>${bi('It opens from its own icon, full screen, with no address bar. Download the school below and it works with no internet too.','Mở lên từ biểu tượng riêng, toàn màn hình, không có thanh địa chỉ. Tải trường về máy ở ô bên dưới thì dùng được cả khi không có mạng.')}</p>
  ${prompt&&!ios?`<p><button class="btn" data-install>${t('Add it now','Thêm ngay')}</button></p>`:''}
  <ol class="adds">${steps.map(s=>`<li>${bi(...s)}</li>`).join('')}</ol>
  <div class="zn warn"><b>${t('About your saved progress','Về phần đã học của bạn')}</b><p>${bi('A home screen app keeps its own memory, separate from the browser. Your streak, scores and settings do not come along by themselves. Copy the code below, open the app from the icon, open this box there and paste it in.','App trên màn hình chính có bộ nhớ riêng, tách khỏi trình duyệt. Chuỗi ngày học, điểm và cài đặt sẽ không tự đi theo. Hãy chép mã bên dưới, mở app từ biểu tượng, vào lại ô này rồi dán mã vào.')}</p></div>
